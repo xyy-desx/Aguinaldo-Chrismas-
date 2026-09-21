@@ -1,606 +1,628 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Christmas Scratch Aguinaldo</title>
-<style>
-* {
-  -webkit-tap-highlight-color: transparent;
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  user-select: none;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Christmas Scratch Aguinaldo</title>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
 
-:root {
-  --bg-light: #fff8f0;
-  --bg-dark: #121212;
-  --text-light: #111;
-  --text-dark: #eee;
-  --card-bg-light: #f5f5f5;
-  --card-bg-dark: #333;
-  --scratch-overlay: #c62828; 
-}
+    :root {
+      --bg-light: #fff8f0;
+      --bg-dark: #121212;
+      --text-light: #111;
+      --text-dark: #eee;
+      --card-bg-light: #f5f5f5;
+      --card-bg-dark: #333;
+      --scratch-overlay: #c62828;
+    }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-  text-align: center;
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  background: var(--bg-light);
-  color: var(--text-light);
-  transition: background 0.3s, color 0.3s;
-  overflow-x: hidden;
-  position: fixed;
-  width: 100%;
-  height: 100%;
-}
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      background: var(--bg-light);
+      color: var(--text-light);
+      transition: background 0.3s, color 0.3s;
+      overflow-x: hidden;
+      position: fixed;
+      width: 100%;
+      height: 100%;
+    }
 
-body.dark-mode { 
-  background: var(--bg-dark); 
-  color: var(--text-dark); 
-}
+    body.dark-mode {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
 
-#darkToggle {
-  position: fixed;
-  top: 10px;
-  right: 10px;
-  padding: 10px 16px;
-  border-radius: 25px;
-  border: 2px solid currentColor;
-  cursor: pointer;
-  z-index: 100;
-  background: rgba(255,255,255,0.9);
-  color: #333;
-  transition: 0.3s;
-  font-size: 16px;
-  font-weight: bold;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-}
+    #darkToggle {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      padding: 10px 16px;
+      border-radius: 25px;
+      border: 2px solid currentColor;
+      cursor: pointer;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      color: #333;
+      transition: 0.3s;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
 
-body.dark-mode #darkToggle {
-  background: rgba(51,51,51,0.9);
-  color: #fff;
-}
+    body.dark-mode #darkToggle {
+      background: rgba(51, 51, 51, 0.9);
+      color: #fff;
+    }
 
-.container {
-  width: 100%;
-  max-width: 500px;
-  padding: 20px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 60px;
-}
+    .container {
+      width: 100%;
+      max-width: 500px;
+      padding: 20px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 60px;
+    }
 
-h1 { 
-  margin: 20px 0 10px;
-  font-size: clamp(24px, 7vw, 32px);
-  color: #c62828;
-  font-weight: bold;
-}
+    h1 {
+      margin: 20px 0 10px;
+      font-size: clamp(24px, 7vw, 32px);
+      color: #c62828;
+      font-weight: bold;
+    }
 
-body.dark-mode h1 { 
-  color: #f1c40f; 
-}
+    body.dark-mode h1 {
+      color: #f1c40f;
+    }
 
-p { 
-  font-size: clamp(14px, 4vw, 18px);
-  margin: 10px 0 30px;
-  padding: 0 10px;
-  line-height: 1.5;
-}
+    p {
+      font-size: clamp(14px, 4vw, 18px);
+      margin: 10px 0 30px;
+      padding: 0 10px;
+      line-height: 1.5;
+    }
 
-#scratchCardContainer {
-  margin: 0 auto;
-  width: 100%;
-  max-width: 350px;
-  aspect-ratio: 2 / 1;
-  position: relative;
-  border-radius: 16px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-  overflow: hidden;
-  background: var(--card-bg-light);
-  transition: background 0.3s;
-  touch-action: none;
-}
+    #scratchCardContainer {
+      margin: 0 auto;
+      width: 100%;
+      max-width: 350px;
+      aspect-ratio: 2 / 1;
+      position: relative;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      background: var(--card-bg-light);
+      transition: background 0.3s;
+      touch-action: none;
+    }
 
-body.dark-mode #scratchCardContainer {
-  background: var(--card-bg-dark);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
-}
+    body.dark-mode #scratchCardContainer {
+      background: var(--card-bg-dark);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    }
 
-#scratchCard { 
-  width: 100%; 
-  height: 100%; 
-  position: absolute; 
-  top: 0; 
-  left: 0; 
-  touch-action: none;
-  cursor: pointer;
-}
+    #scratchCard {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      touch-action: none;
+      cursor: pointer;
+    }
 
-#scratchText {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: clamp(18px, 5vw, 24px);
-  font-weight: bold;
-  color: #fff;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-  pointer-events: none;
-  z-index: 1;
-  white-space: nowrap;
-}
+    #scratchText {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(18px, 5vw, 24px);
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      z-index: 1;
+      white-space: nowrap;
+    }
 
-#tryAgainBtn {
-  padding: 16px 32px; 
-  margin-top: 30px;
-  font-size: clamp(16px, 4.5vw, 20px);
-  font-weight: bold;
-  color: white;
-  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
-  border: none;
-  border-radius: 50px;
-  cursor: pointer;
-  box-shadow: 0 6px 0 #1e8449, 0 8px 20px rgba(46, 204, 113, 0.4);
-  transition: all 0.2s;
-  display: none;
-  min-width: 200px;
-}
+    #tryAgainBtn {
+      padding: 16px 32px;
+      margin-top: 30px;
+      font-size: clamp(16px, 4.5vw, 20px);
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #1e8449, 0 8px 20px rgba(46, 204, 113, 0.4);
+      transition: all 0.2s;
+      display: none;
+      min-width: 200px;
+    }
 
-#tryAgainBtn:active {
-  transform: translateY(4px);
-  box-shadow: 0 2px 0 #1e8449, 0 4px 10px rgba(46, 204, 113, 0.4);
-}
+    #tryAgainBtn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #1e8449, 0 4px 10px rgba(46, 204, 113, 0.4);
+    }
 
-canvas.effects {
-  position: fixed;
-  pointer-events: none;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
+    canvas.effects {
+      position: fixed;
+      pointer-events: none;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
 
-.container > * {
-  animation: fadeIn 0.6s ease-out backwards;
-}
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-.container > *:nth-child(1) { animation-delay: 0.1s; }
-.container > *:nth-child(2) { animation-delay: 0.2s; }
-.container > *:nth-child(3) { animation-delay: 0.3s; }
+    .container>* {
+      animation: fadeIn 0.6s ease-out backwards;
+    }
 
-@media (max-width: 500px) {
-  .container {
-    padding: 15px;
-    margin-top: 50px;
-  }
-  
-  h1 { margin: 15px 0 8px; }
-  p { margin: 8px 0 25px; }
-  
-  #scratchCardContainer {
-    max-width: 100%;
-    border-radius: 12px;
-  }
-  
-  #darkToggle {
-    top: 8px;
-    right: 8px;
-    padding: 8px 14px;
-    font-size: 14px;
-  }
-}
+    .container>*:nth-child(1) {
+      animation-delay: 0.1s;
+    }
 
-@media (max-height: 600px) and (orientation: landscape) {
-  .container {
-    margin-top: 20px;
-    padding: 10px;
-  }
-  
-  h1 { 
-    font-size: 20px;
-    margin: 10px 0 5px;
-  }
-  
-  p { 
-    font-size: 14px;
-    margin: 5px 0 15px;
-  }
-  
-  #scratchCardContainer {
-    max-width: 280px;
-  }
-  
-  #tryAgainBtn {
-    margin-top: 15px;
-    padding: 12px 24px;
-  }
-}
-</style>
+    .container>*:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .container>*:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 15px;
+        margin-top: 50px;
+      }
+
+      h1 {
+        margin: 15px 0 8px;
+      }
+
+      p {
+        margin: 8px 0 25px;
+      }
+
+      #scratchCardContainer {
+        max-width: 100%;
+        border-radius: 12px;
+      }
+
+      #darkToggle {
+        top: 8px;
+        right: 8px;
+        padding: 8px 14px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-height: 600px) and (orientation: landscape) {
+      .container {
+        margin-top: 20px;
+        padding: 10px;
+      }
+
+      h1 {
+        font-size: 20px;
+        margin: 10px 0 5px;
+      }
+
+      p {
+        font-size: 14px;
+        margin: 5px 0 15px;
+      }
+
+      #scratchCardContainer {
+        max-width: 280px;
+      }
+
+      #tryAgainBtn {
+        margin-top: 15px;
+        padding: 12px 24px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<button id="darkToggle">🌙 Dark</button>
+  <button id="darkToggle">🌙 Dark</button>
 
-<div class="container">
-  <h1>🎄 Scratch Your Christmas Gift!</h1>
-  <p>Use your finger to scratch and reveal your Aguinaldo! 🎁</p>
-  
-  <div id="scratchCardContainer">
-    <canvas id="scratchCard"></canvas>
-    <div id="scratchText">SCRATCH ME 🎅</div>
+  <div class="container">
+    <h1>🎄 Scratch Your Christmas Gift!</h1>
+    <p>Use your finger to scratch and reveal your Aguinaldo! 🎁</p>
+
+    <div id="scratchCardContainer">
+      <canvas id="scratchCard"></canvas>
+      <div id="scratchText">SCRATCH ME 🎅</div>
+    </div>
+
+    <button id="tryAgainBtn">Try Again 🔄</button>
   </div>
 
-  <button id="tryAgainBtn">Try Again 🔄</button>
-</div>
+  <canvas class="effects" id="effects"></canvas>
 
-<canvas class="effects" id="effects"></canvas>
+  <script>
+    const amounts = [
+      { value: 100, chance: 30 },
+      { value: 150, chance: 10 },
+      { value: 50, chance: 20 },
+      { value: 200, chance: 5 },
 
-<script>
-const amounts = [
-  { value: 10, chance: 30 },
-  { value: 25, chance: 25 },
-  { value: 30, chance: 20 },
-  { value: 50, chance: 15 },
-  { value: 100, chance: 10 }
-];
+    ];
 
-const messages = {
-  10: "Small gift! Better luck next year 🎄",
-  25: "A little something! Enjoy it 🎁",
-  30: "Nice! Your Christmas is brighter 🎅",
-  50: "Great! Merry Christmas 🎄",
-  100: "Wow! Jackpot! Happy Holidays! 🎉"
-};
+    const messages = {
+      50: "Small gift! Better luck next year 🎄",
+      150: "A little something! Enjoy it 🎁",
+      100: "Great! Merry Christmas 🎄",
+      200: "Wow! Jackpot! Happy Holidays! 🎉"
+    };
 
-function getWeightedRandomPrize() {
-  const totalChance = amounts.reduce((sum, item) => sum + item.chance, 0);
-  let random = Math.random() * totalChance;
-  
-  for (let i = 0; i < amounts.length; i++) {
-    random -= amounts[i].chance;
-    if (random <= 0) {
-      return amounts[i].value;
+    function getWeightedRandomPrize() {
+      const totalChance = amounts.reduce((sum, item) => sum + item.chance, 0);
+      let random = Math.random() * totalChance;
+
+      for (let i = 0; i < amounts.length; i++) {
+        random -= amounts[i].chance;
+        if (random <= 0) {
+          return amounts[i].value;
+        }
+      }
+      return amounts[0].value;
     }
-  }
-  return amounts[0].value;
-}
 
-const darkToggle = document.getElementById('darkToggle');
-const body = document.body;
-const scratchCard = document.getElementById('scratchCard');
-const scratchCtx = scratchCard.getContext('2d', { willReadFrequently: true });
-const scratchTextDiv = document.getElementById('scratchText');
-const tryAgainBtn = document.getElementById('tryAgainBtn'); 
-const effectsCanvas = document.getElementById('effects');
-const effectsCtx = effectsCanvas.getContext('2d');
+    const darkToggle = document.getElementById('darkToggle');
+    const body = document.body;
+    const scratchCard = document.getElementById('scratchCard');
+    const scratchCtx = scratchCard.getContext('2d', { willReadFrequently: true });
+    const scratchTextDiv = document.getElementById('scratchText');
+    const tryAgainBtn = document.getElementById('tryAgainBtn');
+    const effectsCanvas = document.getElementById('effects');
+    const effectsCtx = effectsCanvas.getContext('2d');
 
-let currentPrize = 0;
-let revealed = false;
-let isDrawing = false;
-let revealThreshold = 45;
-let confettiParticles = [];
-let snowParticles = [];
-let lastPos = null;
+    let currentPrize = 0;
+    let revealed = false;
+    let isDrawing = false;
+    let revealThreshold = 45;
+    let confettiParticles = [];
+    let snowParticles = [];
+    let lastPos = null;
 
-const resizeCanvas = () => {
-    effectsCanvas.width = window.innerWidth;
-    effectsCanvas.height = window.innerHeight;
-};
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
+    const resizeCanvas = () => {
+      effectsCanvas.width = window.innerWidth;
+      effectsCanvas.height = window.innerHeight;
+    };
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
 
-function random(min,max){return Math.random()*(max-min)+min;}
+    function random(min, max) { return Math.random() * (max - min) + min; }
 
-function getPointerPos(e){
-  const rect = scratchCard.getBoundingClientRect();
-  let clientX, clientY;
-  
-  if(e.touches && e.touches.length > 0){ 
-    clientX = e.touches[0].clientX;
-    clientY = e.touches[0].clientY;
-  } else { 
-    clientX = e.clientX;
-    clientY = e.clientY;
-  }
-  
-  const x = clientX - rect.left;
-  const y = clientY - rect.top;
-  
-  const scaleX = scratchCard.width / rect.width;
-  const scaleY = scratchCard.height / rect.height;
-  
-  return {x: x * scaleX, y: y * scaleY};
-}
+    function getPointerPos(e) {
+      const rect = scratchCard.getBoundingClientRect();
+      let clientX, clientY;
 
-function drawScratchOverlay(){
-  scratchCtx.globalCompositeOperation = 'source-over'; 
-  
-  const gradient = scratchCtx.createLinearGradient(0, 0, scratchCard.width, scratchCard.height);
-  gradient.addColorStop(0, '#c62828');
-  gradient.addColorStop(0.5, '#d32f2f');
-  gradient.addColorStop(1, '#b71c1c');
-  
-  scratchCtx.fillStyle = gradient;
-  scratchCtx.fillRect(0, 0, scratchCard.width, scratchCard.height);
-  
-  scratchCtx.globalCompositeOperation = 'destination-out';
-}
+      if (e.touches && e.touches.length > 0) {
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+      } else {
+        clientX = e.clientX;
+        clientY = e.clientY;
+      }
 
-function initCard(){
-  const container = scratchCard.parentElement;
-  const rect = container.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  
-  scratchCard.width = rect.width * dpr;
-  scratchCard.height = rect.height * dpr;
-  scratchCard.style.width = rect.width + 'px';
-  scratchCard.style.height = rect.height + 'px';
-  
-  scratchCtx.scale(dpr, dpr);
-  
-  currentPrize = getWeightedRandomPrize();
-  revealed = false;
-  isDrawing = false;
-  lastPos = null;
-  tryAgainBtn.style.display = 'none'; 
-  scratchCard.style.display = 'block';
-  scratchTextDiv.style.display = 'block';
-  
-  drawScratchOverlay();
-}
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
 
-const BRUSH_SIZE = window.innerWidth < 500 ? 40 : 35;
-const SAMPLE_RATE = 30;
+      const scaleX = scratchCard.width / rect.width;
+      const scaleY = scratchCard.height / rect.height;
 
-function scratch(e){
-  if(!isDrawing || revealed) return;
-  e.preventDefault();
-  
-  const {x, y} = getPointerPos(e);
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const adjustedX = x / dpr;
-  const adjustedY = y / dpr;
-  
-  scratchCtx.lineWidth = BRUSH_SIZE * 2;
-  scratchCtx.lineCap = 'round';
-  scratchCtx.lineJoin = 'round';
-  
-  if(lastPos) {
-    scratchCtx.beginPath();
-    scratchCtx.moveTo(lastPos.x, lastPos.y);
-    scratchCtx.lineTo(adjustedX, adjustedY);
-    scratchCtx.stroke();
-  }
-  
-  scratchCtx.beginPath();
-  scratchCtx.arc(adjustedX, adjustedY, BRUSH_SIZE, 0, Math.PI*2);
-  scratchCtx.fill();
-  
-  lastPos = {x: adjustedX, y: adjustedY};
-  
-  if(Math.random() < 0.15) {
-    checkReveal();
-  }
-}
+      return { x: x * scaleX, y: y * scaleY };
+    }
 
-function checkReveal(){
-  const pixels = scratchCtx.getImageData(0, 0, scratchCard.width, scratchCard.height);
-  let clearedSamples = 0;
-  const totalSamples = Math.floor((pixels.data.length / 4) / SAMPLE_RATE);
-  
-  for(let i = 3; i < pixels.data.length; i += (4 * SAMPLE_RATE)) {
-    if(pixels.data[i] === 0) clearedSamples++;
-  }
-  
-  const percentage = (clearedSamples / totalSamples) * 100;
-  if(percentage > revealThreshold) revealGift();
-}
+    function drawScratchOverlay() {
+      scratchCtx.globalCompositeOperation = 'source-over';
 
-function revealGift() {
-  if (revealed) return;
-  revealed = true;
-  isDrawing = false;
-  
-  scratchCtx.globalCompositeOperation = 'source-over';
-  scratchCtx.clearRect(0, 0, scratchCard.width, scratchCard.height);
-  scratchTextDiv.style.display = 'none';
+      const gradient = scratchCtx.createLinearGradient(0, 0, scratchCard.width, scratchCard.height);
+      gradient.addColorStop(0, '#c62828');
+      gradient.addColorStop(0.5, '#d32f2f');
+      gradient.addColorStop(1, '#b71c1c');
 
-  const prizeColor = body.classList.contains('dark-mode') ? '#f1c40f' : '#e74c3c';
-  scratchCtx.fillStyle = prizeColor;
-  scratchCtx.textAlign = 'center';
-  scratchCtx.textBaseline = 'middle';
+      scratchCtx.fillStyle = gradient;
+      scratchCtx.fillRect(0, 0, scratchCard.width, scratchCard.height);
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const canvasDisplayWidth = scratchCard.width / dpr;
-  const canvasDisplayHeight = scratchCard.height / dpr;
+      scratchCtx.globalCompositeOperation = 'destination-out';
+    }
 
-  const prizeText = `PHP ${currentPrize}.00`;
-  const messageText = messages[currentPrize];
-  
-  const baseFontSize = Math.min(canvasDisplayWidth / 8, canvasDisplayHeight / 4);
-  scratchCtx.font = `bold ${baseFontSize}px Arial`;
-  
-  const y1 = canvasDisplayHeight / 2 - baseFontSize / 2;
-  scratchCtx.fillText(prizeText, canvasDisplayWidth / 2, y1);
-  
-  const messageFontSize = baseFontSize * 0.45;
-  scratchCtx.font = `${messageFontSize}px Arial`;
-  const maxWidth = canvasDisplayWidth * 0.85;
-  const words = messageText.split(' ');
-  let lines = [];
-  let currentLine = words[0];
+    function initCard() {
+      const container = scratchCard.parentElement;
+      const rect = container.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  for (let i = 1; i < words.length; i++) {
-    let word = words[i];
-    if (scratchCtx.measureText(currentLine + ' ' + word).width < maxWidth) {
-      currentLine += ' ' + word;
-    } else {
+      scratchCard.width = rect.width * dpr;
+      scratchCard.height = rect.height * dpr;
+      scratchCard.style.width = rect.width + 'px';
+      scratchCard.style.height = rect.height + 'px';
+
+      scratchCtx.scale(dpr, dpr);
+
+      currentPrize = getWeightedRandomPrize();
+      revealed = false;
+      isDrawing = false;
+      lastPos = null;
+      tryAgainBtn.style.display = 'none';
+      scratchCard.style.display = 'block';
+      scratchTextDiv.style.display = 'block';
+
+      drawScratchOverlay();
+    }
+
+    const BRUSH_SIZE = window.innerWidth < 500 ? 40 : 35;
+    const SAMPLE_RATE = 30;
+
+    function scratch(e) {
+      if (!isDrawing || revealed) return;
+      e.preventDefault();
+
+      const { x, y } = getPointerPos(e);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const adjustedX = x / dpr;
+      const adjustedY = y / dpr;
+
+      scratchCtx.lineWidth = BRUSH_SIZE * 2;
+      scratchCtx.lineCap = 'round';
+      scratchCtx.lineJoin = 'round';
+
+      if (lastPos) {
+        scratchCtx.beginPath();
+        scratchCtx.moveTo(lastPos.x, lastPos.y);
+        scratchCtx.lineTo(adjustedX, adjustedY);
+        scratchCtx.stroke();
+      }
+
+      scratchCtx.beginPath();
+      scratchCtx.arc(adjustedX, adjustedY, BRUSH_SIZE, 0, Math.PI * 2);
+      scratchCtx.fill();
+
+      lastPos = { x: adjustedX, y: adjustedY };
+
+      if (Math.random() < 0.15) {
+        checkReveal();
+      }
+    }
+
+    function checkReveal() {
+      const pixels = scratchCtx.getImageData(0, 0, scratchCard.width, scratchCard.height);
+      let clearedSamples = 0;
+      const totalSamples = Math.floor((pixels.data.length / 4) / SAMPLE_RATE);
+
+      for (let i = 3; i < pixels.data.length; i += (4 * SAMPLE_RATE)) {
+        if (pixels.data[i] === 0) clearedSamples++;
+      }
+
+      const percentage = (clearedSamples / totalSamples) * 100;
+      if (percentage > revealThreshold) revealGift();
+    }
+
+    function revealGift() {
+      if (revealed) return;
+      revealed = true;
+      isDrawing = false;
+
+      scratchCtx.globalCompositeOperation = 'source-over';
+      scratchCtx.clearRect(0, 0, scratchCard.width, scratchCard.height);
+      scratchTextDiv.style.display = 'none';
+
+      const prizeColor = body.classList.contains('dark-mode') ? '#f1c40f' : '#e74c3c';
+      scratchCtx.fillStyle = prizeColor;
+      scratchCtx.textAlign = 'center';
+      scratchCtx.textBaseline = 'middle';
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const canvasDisplayWidth = scratchCard.width / dpr;
+      const canvasDisplayHeight = scratchCard.height / dpr;
+
+      const prizeText = `PHP ${currentPrize}.00`;
+      const messageText = messages[currentPrize];
+
+      const baseFontSize = Math.min(canvasDisplayWidth / 8, canvasDisplayHeight / 4);
+      scratchCtx.font = `bold ${baseFontSize}px Arial`;
+
+      const y1 = canvasDisplayHeight / 2 - baseFontSize / 2;
+      scratchCtx.fillText(prizeText, canvasDisplayWidth / 2, y1);
+
+      const messageFontSize = baseFontSize * 0.45;
+      scratchCtx.font = `${messageFontSize}px Arial`;
+      const maxWidth = canvasDisplayWidth * 0.85;
+      const words = messageText.split(' ');
+      let lines = [];
+      let currentLine = words[0];
+
+      for (let i = 1; i < words.length; i++) {
+        let word = words[i];
+        if (scratchCtx.measureText(currentLine + ' ' + word).width < maxWidth) {
+          currentLine += ' ' + word;
+        } else {
+          lines.push(currentLine);
+          currentLine = word;
+        }
+      }
       lines.push(currentLine);
-      currentLine = word;
+
+      const lineHeight = messageFontSize * 1.3;
+      const startY = canvasDisplayHeight / 2 + baseFontSize / 2;
+
+      lines.forEach((line, index) => {
+        scratchCtx.fillText(line, canvasDisplayWidth / 2, startY + index * lineHeight);
+      });
+
+      tryAgainBtn.style.display = 'block';
+      createConfetti();
+
+      if (navigator.vibrate) {
+        navigator.vibrate([100, 50, 100]);
+      }
     }
-  }
-  lines.push(currentLine);
 
-  const lineHeight = messageFontSize * 1.3;
-  const startY = canvasDisplayHeight / 2 + baseFontSize / 2;
-
-  lines.forEach((line, index) => {
-    scratchCtx.fillText(line, canvasDisplayWidth / 2, startY + index * lineHeight);
-  });
-
-  tryAgainBtn.style.display = 'block';
-  createConfetti();
-  
-  if(navigator.vibrate) {
-    navigator.vibrate([100, 50, 100]);
-  }
-}
-
-function tryAgain() {
-    confettiParticles = [];
-    effectsCtx.clearRect(0, 0, effectsCanvas.width, effectsCanvas.height);
-    initCard();
-}
-
-function handleStart(e){ 
-  if(revealed) return;
-  e.preventDefault();
-  isDrawing = true; 
-  lastPos = null;
-  scratch(e);
-}
-
-function handleMove(e) {
-  if(isDrawing && !revealed) {
-    scratch(e);
-  }
-}
-
-function stopDrawing(){ 
-  isDrawing = false; 
-  lastPos = null;
-}
-
-scratchCard.addEventListener('mousedown', handleStart);
-scratchCard.addEventListener('mousemove', handleMove);
-scratchCard.addEventListener('mouseup', stopDrawing);
-scratchCard.addEventListener('mouseleave', stopDrawing);
-
-scratchCard.addEventListener('touchstart', handleStart, {passive: false});
-scratchCard.addEventListener('touchmove', handleMove, {passive: false});
-scratchCard.addEventListener('touchend', stopDrawing);
-scratchCard.addEventListener('touchcancel', stopDrawing); 
-
-darkToggle.addEventListener('click', () => {
-  body.classList.toggle('dark-mode');
-  darkToggle.textContent = body.classList.contains('dark-mode') ? '☀️ Light' : '🌙 Dark';
-});
-
-function createConfetti(){
-  confettiParticles = [];
-  for(let i = 0; i < 120; i++){
-    let color = ['#ffc107', '#e74c3c', '#2ecc71', '#3498db', '#9b59b6'][Math.floor(random(0, 5))]; 
-    confettiParticles.push({
-      x: random(0, effectsCanvas.width),
-      y: random(-effectsCanvas.height, -50),
-      r: random(4, 8),
-      d: random(1, 4),
-      color: color,
-      tilt: random(-15, 15), 
-      velocity: random(3, 7),
-      tiltAngle: 0,
-      tiltAngleIncrement: random(0.07, 0.15)
-    });
-  }
-}
-
-function createSnow(){
-  snowParticles = [];
-  for(let i = 0; i < 80; i++){
-    snowParticles.push({
-      x: random(0, effectsCanvas.width),
-      y: random(0, effectsCanvas.height),
-      r: random(1.5, 4),
-      d: random(0.5, 2),
-      angle: random(0, Math.PI * 2)
-    });
-  }
-}
-
-function drawEffects(){
-  effectsCtx.clearRect(0, 0, effectsCanvas.width, effectsCanvas.height);
-  
-  confettiParticles.forEach(p => {
-    effectsCtx.save();
-    effectsCtx.translate(p.x, p.y);
-    p.tiltAngle += p.tiltAngleIncrement;
-    effectsCtx.rotate((p.tilt + p.tiltAngle) * (Math.PI / 180));
-    effectsCtx.fillStyle = p.color;
-    effectsCtx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.5);
-    effectsCtx.restore();
-    
-    p.y += p.velocity;
-    p.x += Math.sin(p.d) * 2;
-    p.d += 0.02;
-    
-    if(p.y > effectsCanvas.height + 50) {
-      p.y = -p.r;
-      p.x = random(0, effectsCanvas.width);
-    }
-  });
-
-  effectsCtx.fillStyle = 'rgba(255,255,255,0.8)';
-  snowParticles.forEach(s => {
-    effectsCtx.beginPath();
-    effectsCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    effectsCtx.fill();
-    
-    s.y += s.d;
-    s.angle += 0.01;
-    s.x += Math.sin(s.angle) * 0.6;
-    
-    if(s.y > effectsCanvas.height) {
-      s.y = 0;
-      s.x = random(0, effectsCanvas.width);
-    }
-    if(s.x > effectsCanvas.width) s.x = 0;
-    if(s.x < 0) s.x = effectsCanvas.width;
-  });
-
-  requestAnimationFrame(drawEffects);
-}
-
-tryAgainBtn.addEventListener('click', tryAgain);
-
-let resizeTimeout;
-window.addEventListener('resize', () => {
-  clearTimeout(resizeTimeout);
-  resizeTimeout = setTimeout(() => {
-    if(!revealed) {
+    function tryAgain() {
+      confettiParticles = [];
+      effectsCtx.clearRect(0, 0, effectsCanvas.width, effectsCanvas.height);
       initCard();
     }
-  }, 100);
-});
 
-initCard();
-createSnow(); 
-drawEffects();
-</script>
+    function handleStart(e) {
+      if (revealed) return;
+      e.preventDefault();
+      isDrawing = true;
+      lastPos = null;
+      scratch(e);
+    }
+
+    function handleMove(e) {
+      if (isDrawing && !revealed) {
+        scratch(e);
+      }
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+      lastPos = null;
+    }
+
+    scratchCard.addEventListener('mousedown', handleStart);
+    scratchCard.addEventListener('mousemove', handleMove);
+    scratchCard.addEventListener('mouseup', stopDrawing);
+    scratchCard.addEventListener('mouseleave', stopDrawing);
+
+    scratchCard.addEventListener('touchstart', handleStart, { passive: false });
+    scratchCard.addEventListener('touchmove', handleMove, { passive: false });
+    scratchCard.addEventListener('touchend', stopDrawing);
+    scratchCard.addEventListener('touchcancel', stopDrawing);
+
+    darkToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      darkToggle.textContent = body.classList.contains('dark-mode') ? '☀️ Light' : '🌙 Dark';
+    });
+
+    function createConfetti() {
+      confettiParticles = [];
+      for (let i = 0; i < 120; i++) {
+        let color = ['#ffc107', '#e74c3c', '#2ecc71', '#3498db', '#9b59b6'][Math.floor(random(0, 5))];
+        confettiParticles.push({
+          x: random(0, effectsCanvas.width),
+          y: random(-effectsCanvas.height, -50),
+          r: random(4, 8),
+          d: random(1, 4),
+          color: color,
+          tilt: random(-15, 15),
+          velocity: random(3, 7),
+          tiltAngle: 0,
+          tiltAngleIncrement: random(0.07, 0.15)
+        });
+      }
+    }
+
+    function createSnow() {
+      snowParticles = [];
+      for (let i = 0; i < 80; i++) {
+        snowParticles.push({
+          x: random(0, effectsCanvas.width),
+          y: random(0, effectsCanvas.height),
+          r: random(1.5, 4),
+          d: random(0.5, 2),
+          angle: random(0, Math.PI * 2)
+        });
+      }
+    }
+
+    function drawEffects() {
+      effectsCtx.clearRect(0, 0, effectsCanvas.width, effectsCanvas.height);
+
+      confettiParticles.forEach(p => {
+        effectsCtx.save();
+        effectsCtx.translate(p.x, p.y);
+        p.tiltAngle += p.tiltAngleIncrement;
+        effectsCtx.rotate((p.tilt + p.tiltAngle) * (Math.PI / 180));
+        effectsCtx.fillStyle = p.color;
+        effectsCtx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.5);
+        effectsCtx.restore();
+
+        p.y += p.velocity;
+        p.x += Math.sin(p.d) * 2;
+        p.d += 0.02;
+
+        if (p.y > effectsCanvas.height + 50) {
+          p.y = -p.r;
+          p.x = random(0, effectsCanvas.width);
+        }
+      });
+
+      effectsCtx.fillStyle = 'rgba(255,255,255,0.8)';
+      snowParticles.forEach(s => {
+        effectsCtx.beginPath();
+        effectsCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        effectsCtx.fill();
+
+        s.y += s.d;
+        s.angle += 0.01;
+        s.x += Math.sin(s.angle) * 0.6;
+
+        if (s.y > effectsCanvas.height) {
+          s.y = 0;
+          s.x = random(0, effectsCanvas.width);
+        }
+        if (s.x > effectsCanvas.width) s.x = 0;
+        if (s.x < 0) s.x = effectsCanvas.width;
+      });
+
+      requestAnimationFrame(drawEffects);
+    }
+
+    tryAgainBtn.addEventListener('click', tryAgain);
+
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        if (!revealed) {
+          initCard();
+        }
+      }, 100);
+    });
+
+    initCard();
+    createSnow();
+    drawEffects();
+  </script>
 </body>
+
 </html>
