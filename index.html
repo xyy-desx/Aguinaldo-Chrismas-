@@ -1,628 +1,413 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Christmas Scratch Aguinaldo</title>
-  <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none;
-      -webkit-user-select: none;
-      user-select: none;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hilahan Aguinaldo</title>
+<style>
+  :root {
+    --ink: #2a1608;
+    --green: #1c4a36;
+    --cream: #fbeccb;
+    --gold: #f2c14e;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh; padding: 22px 18px 30px;
+    background: var(--green); color: var(--cream);
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow-x: hidden;
+  }
+  .wrap { width: 100%; max-width: 420px; }
+  h1 {
+    margin: 0; font-family: Rockwell, "Roboto Slab", "Rockwell Extra Bold", Georgia, serif;
+    font-size: clamp(44px, 14vw, 64px); line-height: 1; font-weight: 800; color: var(--gold); letter-spacing: -.01em;
+  }
+  .sub { margin: 8px 0 0; font-size: 16px; line-height: 1.4; }
 
-    :root {
-      --bg-light: #fff8f0;
-      --bg-dark: #121212;
-      --text-light: #111;
-      --text-dark: #eee;
-      --card-bg-light: #f5f5f5;
-      --card-bg-dark: #333;
-      --scratch-overlay: #c62828;
-    }
+  svg#stage { display: block; width: 100%; height: min(56vh, 520px); margin-top: 4px; touch-action: manipulation; }
+  #scene { transition: opacity .5s; }
+  #scene.dim { opacity: .15; }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-      text-align: center;
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      background: var(--bg-light);
-      color: var(--text-light);
-      transition: background 0.3s, color 0.3s;
-      overflow-x: hidden;
-      position: fixed;
-      width: 100%;
-      height: 100%;
-    }
+  .slip { transition: transform .8s cubic-bezier(.3,1.2,.5,1); }
+  .openflap, .closed { transition: opacity .25s; }
+  .openflap { opacity: 0; }
+  #hero.open .slip { transform: translateY(-52px); }
+  #hero.open .openflap { opacity: 1; }
+  #hero.open .closed { opacity: 0; }
 
-    body.dark-mode {
-      background: var(--bg-dark);
-      color: var(--text-dark);
-    }
+  #msg { min-height: 52px; margin: 8px 0 0; font-size: 18px; line-height: 1.4; }
+  .btn {
+    display: block; width: 100%; margin-top: 4px; padding: 14px 22px;
+    border: 3px solid var(--ink); border-radius: 6px; background: var(--cream); color: var(--ink);
+    font: 800 20px Rockwell, "Roboto Slab", Georgia, serif;
+    box-shadow: 4px 4px 0 var(--ink); cursor: pointer; touch-action: manipulation;
+  }
+  #pull { padding: 20px; font-size: 30px; background: var(--gold); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  #again { display: none; }
 
-    #darkToggle {
-      position: fixed;
-      top: 10px;
-      right: 10px;
-      padding: 10px 16px;
-      border-radius: 25px;
-      border: 2px solid currentColor;
-      cursor: pointer;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.9);
-      color: #333;
-      transition: 0.3s;
-      font-size: 16px;
-      font-weight: bold;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    }
+  #plaque.late { transform-box: fill-box; transform-origin: center; animation: tick 1s ease-in-out infinite; }
+  @keyframes tick { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .puff { transform-box: fill-box; transform-origin: center; animation: puff .55s ease-out forwards; }
+  @keyframes puff {
+    from { opacity: .75; transform: translate(0, 0) scale(.5); }
+    to { opacity: 0; transform: translate(var(--dx), -16px) scale(1.7); }
+  }
 
-    body.dark-mode #darkToggle {
-      background: rgba(51, 51, 51, 0.9);
-      color: #fff;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 500px;
-      padding: 20px;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 60px;
-    }
-
-    h1 {
-      margin: 20px 0 10px;
-      font-size: clamp(24px, 7vw, 32px);
-      color: #c62828;
-      font-weight: bold;
-    }
-
-    body.dark-mode h1 {
-      color: #f1c40f;
-    }
-
-    p {
-      font-size: clamp(14px, 4vw, 18px);
-      margin: 10px 0 30px;
-      padding: 0 10px;
-      line-height: 1.5;
-    }
-
-    #scratchCardContainer {
-      margin: 0 auto;
-      width: 100%;
-      max-width: 350px;
-      aspect-ratio: 2 / 1;
-      position: relative;
-      border-radius: 16px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-      overflow: hidden;
-      background: var(--card-bg-light);
-      transition: background 0.3s;
-      touch-action: none;
-    }
-
-    body.dark-mode #scratchCardContainer {
-      background: var(--card-bg-dark);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
-    }
-
-    #scratchCard {
-      width: 100%;
-      height: 100%;
-      position: absolute;
-      top: 0;
-      left: 0;
-      touch-action: none;
-      cursor: pointer;
-    }
-
-    #scratchText {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: clamp(18px, 5vw, 24px);
-      font-weight: bold;
-      color: #fff;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-      pointer-events: none;
-      z-index: 1;
-      white-space: nowrap;
-    }
-
-    #tryAgainBtn {
-      padding: 16px 32px;
-      margin-top: 30px;
-      font-size: clamp(16px, 4.5vw, 20px);
-      font-weight: bold;
-      color: white;
-      background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 6px 0 #1e8449, 0 8px 20px rgba(46, 204, 113, 0.4);
-      transition: all 0.2s;
-      display: none;
-      min-width: 200px;
-    }
-
-    #tryAgainBtn:active {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 #1e8449, 0 4px 10px rgba(46, 204, 113, 0.4);
-    }
-
-    canvas.effects {
-      position: fixed;
-      pointer-events: none;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .container>* {
-      animation: fadeIn 0.6s ease-out backwards;
-    }
-
-    .container>*:nth-child(1) {
-      animation-delay: 0.1s;
-    }
-
-    .container>*:nth-child(2) {
-      animation-delay: 0.2s;
-    }
-
-    .container>*:nth-child(3) {
-      animation-delay: 0.3s;
-    }
-
-    @media (max-width: 500px) {
-      .container {
-        padding: 15px;
-        margin-top: 50px;
-      }
-
-      h1 {
-        margin: 15px 0 8px;
-      }
-
-      p {
-        margin: 8px 0 25px;
-      }
-
-      #scratchCardContainer {
-        max-width: 100%;
-        border-radius: 12px;
-      }
-
-      #darkToggle {
-        top: 8px;
-        right: 8px;
-        padding: 8px 14px;
-        font-size: 14px;
-      }
-    }
-
-    @media (max-height: 600px) and (orientation: landscape) {
-      .container {
-        margin-top: 20px;
-        padding: 10px;
-      }
-
-      h1 {
-        font-size: 20px;
-        margin: 10px 0 5px;
-      }
-
-      p {
-        font-size: 14px;
-        margin: 5px 0 15px;
-      }
-
-      #scratchCardContainer {
-        max-width: 280px;
-      }
-
-      #tryAgainBtn {
-        margin-top: 15px;
-        padding: 12px 24px;
-      }
-    }
-  </style>
+  @media (prefers-reduced-motion: reduce) {
+    #scene, .slip, .openflap, .closed { transition-duration: .01s; }
+  }
+</style>
 </head>
-
 <body>
+<div class="wrap">
+  <h1>Hilahan</h1>
+  <p class="sub">Namamasko po! Tito Desx is holding on to your aguinaldo. Pull the rope until it snaps. You have 15 seconds, and he pulls back hard.</p>
 
-  <button id="darkToggle">🌙 Dark</button>
+  <svg id="stage" viewBox="0 0 360 560" role="img" aria-label="Tug of war between you and Tito Desx, with an envelope tied to the middle of the rope">
+    <defs>
+      <symbol id="star" viewBox="0 0 24 24"><polygon fill="#f2c14e" stroke="#2a1608" stroke-width="1.6" stroke-linejoin="round" points="12,1.5 15,9 22.5,9 16.5,14 18.8,22 12,17.3 5.2,22 7.5,14 1.5,9 9,9"/></symbol>
+    </defs>
+    <rect y="430" width="360" height="130" fill="#153a2a"/>
+    <line x1="0" y1="430" x2="360" y2="430" stroke="#0d2a1d" stroke-width="4"/>
+    <g id="backdrop">
+      <circle cx="262" cy="176" r="19" fill="#f6e2a8" stroke="#2a1608" stroke-width="2.5"/>
+      <path d="M0 430 Q60 394 120 420 T240 412 T360 418 V430 Z" fill="#17402f"/>
+      <g fill="none" stroke="#123222" stroke-linecap="round">
+        <path d="M18 430 Q26 360 14 300" stroke-width="9"/>
+        <path d="M14 300 Q-4 292 -14 308 M14 300 Q10 282 -2 280 M14 300 Q30 284 44 292 M14 300 Q34 296 46 312" stroke-width="5"/>
+        <path d="M342 430 Q334 360 346 300" stroke-width="9"/>
+        <path d="M346 300 Q364 292 374 308 M346 300 Q350 282 362 280 M346 300 Q330 284 316 292 M346 300 Q326 296 314 312" stroke-width="5"/>
+      </g>
+      <path d="M40 26 V58 M320 26 V58" stroke="#fbeccb" stroke-width="1.5"/>
+      <use href="#star" x="26" y="56" width="28" height="28"/>
+      <use href="#star" x="306" y="56" width="28" height="28"/>
+    </g>
+    <g id="flags"></g>
+    <g id="scene"></g>
+  </svg>
 
-  <div class="container">
-    <h1>🎄 Scratch Your Christmas Gift!</h1>
-    <p>Use your finger to scratch and reveal your Aguinaldo! 🎁</p>
+  <p id="msg" aria-live="polite">Tap Pull! as fast as you can. The 15 seconds start on your first tap.</p>
+  <button id="pull" class="btn" type="button">Pull!</button>
+  <button id="again" class="btn" type="button">Hilahan again</button>
+</div>
 
-    <div id="scratchCardContainer">
-      <canvas id="scratchCard"></canvas>
-      <div id="scratchText">SCRATCH ME 🎅</div>
-    </div>
+<script>
+  // Prize odds: weights add up to 100, so each weight is a percent.
+  // PHP 50 is no longer in the pool. It is only given when time runs out.
+  const PRIZES = [
+    { value: 100, weight: 68, msg: "Merry Christmas! Spend it well." },
+    { value: 150, weight: 31, msg: "A little extra for you this year." },
+    { value: 200, weight: 1,  msg: "Jackpot! Happy holidays." }
+  ];
+  function pickPrize() {
+    const total = PRIZES.reduce((s, p) => s + p.weight, 0);
+    let r = Math.random() * total;
+    for (const p of PRIZES) { r -= p.weight; if (r < 0) return p; }
+    return PRIZES[0];
+  }
 
-    <button id="tryAgainBtn">Try Again 🔄</button>
-  </div>
+  // ---- Tuning (calibrated by simulation) ----
+  // Roughly (15s): 3.5 taps/s never wins, 4 taps/s (60 taps) about 1 in 4, 4.5 taps/s about 8 in 10, 5+ taps/s (75 taps) almost always.
+  const TAP_GAIN = 5;        // strain added per tap (100 snaps the rope)
+  const DRAIN = 7;           // strain Tito Desx takes back per second
+  const SURGE_DRAIN = 22;    // strain taken back per second while he heaves
+  const SURGE_LEN = 0.5;     // seconds each heave lasts
+  const SURGE_GAP = [0.9, 1.6]; // seconds between heaves
+  const DIG_IN = 0.2;        // he resists up to 20% more as the rope nears snapping
+  const TIRE_UP = 0.1;       // and up to 10% more as the clock runs down
+  const MOOD = 0.15;         // each round he is up to 15% stronger or weaker
+  const START = 10;
+  const TIME_LIMIT = 15;     // seconds, starts on the first tap
 
-  <canvas class="effects" id="effects"></canvas>
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('stage');
+  const scene = document.getElementById('scene');
+  const msg = document.getElementById('msg');
+  const pullBtn = document.getElementById('pull');
+  const againBtn = document.getElementById('again');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  <script>
-    const amounts = [
-      { value: 100, chance: 30 },
-      { value: 150, chance: 10 },
-      { value: 50, chance: 20 },
-      { value: 200, chance: 5 },
+  const GY = 430, RY = 350, LX = 62, RX = 298, HL = { x: 100, y: RY }, HR = { x: 260, y: RY };
 
-    ];
+  function el(tag, attrs, parent) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  const rand = (a, b) => Math.random() * (b - a) + a;
 
-    const messages = {
-      50: "Small gift! Better luck next year 🎄",
-      150: "A little something! Enjoy it 🎁",
-      100: "Great! Merry Christmas 🎄",
-      200: "Wow! Jackpot! Happy Holidays! 🎉"
-    };
+  function envMarkup(amount) {
+    return `
+      <path class="openflap" d="M0 0 L25 -26 L50 0 Z" fill="#8f1a1f" stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round"/>
+      <g class="slip">
+        <rect x="5" y="10" width="40" height="56" rx="2" fill="#fff4d6" stroke="#2a1608" stroke-width="2"/>
+        <text x="25" y="26" text-anchor="middle" font-size="8" font-weight="700" fill="#2a1608">PHP</text>
+        <text x="25" y="47" text-anchor="middle" font-size="20" font-weight="800" fill="#c1272d" font-family="Rockwell, Georgia, serif">${amount}</text>
+      </g>
+      <rect x="0" y="0" width="50" height="70" rx="4" fill="#c1272d" stroke="#2a1608" stroke-width="2.5"/>
+      <rect x="4" y="4" width="42" height="62" rx="2" fill="none" stroke="#f2c14e" stroke-width="1.5"/>
+      <path class="closed" d="M1 1 L25 25 L49 1 Z" fill="#a51f25" stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle class="closed" cx="25" cy="26" r="8" fill="#f2c14e" stroke="#2a1608" stroke-width="2"/>`;
+  }
 
-    function getWeightedRandomPrize() {
-      const totalChance = amounts.reduce((sum, item) => sum + item.chance, 0);
-      let random = Math.random() * totalChance;
+  // Banderitas along the top
+  const flags = document.getElementById('flags');
+  const flagColors = ['#c1272d', '#f2c14e', '#fbeccb', '#3f8fd2', '#e8742a'];
+  let fd = 'M0 14';
+  for (let i = 0; i <= 20; i++) { const u = i / 20; fd += ` L${(u * 360).toFixed(1)} ${(14 + 30 * 4 * u * (1 - u)).toFixed(1)}`; }
+  el('path', { d: fd, fill: 'none', stroke: '#fbeccb', 'stroke-width': 1.5 }, flags);
+  for (let i = 0; i < 16; i++) {
+    const u = (i + 0.5) / 16, x = u * 360, y = 14 + 30 * 4 * u * (1 - u);
+    el('polygon', { points: `${x - 10},${y} ${x + 10},${y} ${x},${y + 24}`, fill: flagColors[i % 5], stroke: '#2a1608', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, flags);
+  }
 
-      for (let i = 0; i < amounts.length; i++) {
-        random -= amounts[i].chance;
-        if (random <= 0) {
-          return amounts[i].value;
-        }
-      }
-      return amounts[0].value;
+  // ---- Scene: figures, rope, arms, hanging envelope, gauge ----
+  function makeFigure(shirt, hat) {
+    const g = el('g', {}, scene);
+    const ink = '#2a1608', skin = '#c68642';
+    el('path', { d: 'M-9 0 L-2 -52 M12 0 L3 -52', stroke: ink, 'stroke-width': 13, 'stroke-linecap': 'round', fill: 'none' }, g);
+    el('path', { d: 'M-9 0 L-2 -52 M12 0 L3 -52', stroke: '#4a3b2a', 'stroke-width': 8, 'stroke-linecap': 'round', fill: 'none' }, g);
+    el('rect', { x: -13, y: -96, width: 26, height: 48, rx: 8, fill: shirt, stroke: ink, 'stroke-width': 2.5 }, g);
+    el('circle', { cx: 2, cy: -112, r: 13, fill: skin, stroke: ink, 'stroke-width': 2.5 }, g);
+    el('circle', { cx: 8, cy: -113, r: 1.8, fill: ink }, g);
+    el('path', { d: 'M7 -104 H13', stroke: ink, 'stroke-width': 2, 'stroke-linecap': 'round' }, g);
+    if (hat === 'cap') {
+      el('polygon', { points: '-12,-118 16,-118 -2,-146', fill: '#c1272d', stroke: ink, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, g);
+      el('rect', { x: -14, y: -123, width: 32, height: 8, rx: 3, fill: '#fbeccb', stroke: ink, 'stroke-width': 2 }, g);
+      el('circle', { cx: -2, cy: -148, r: 4.5, fill: '#fbeccb', stroke: ink, 'stroke-width': 2 }, g);
+    } else {
+      el('polygon', { points: '-17,-119 2,-139 21,-119', fill: '#d9a441', stroke: ink, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, g);
+      el('path', { d: 'M-2 -128 L6 -125', stroke: ink, 'stroke-width': 1.4, opacity: .5 }, g);
     }
+    return g;
+  }
+  const you = makeFigure('#3f8fd2', 'cap');
+  const tito = makeFigure('#e8742a', 'salakot');
 
-    const darkToggle = document.getElementById('darkToggle');
-    const body = document.body;
-    const scratchCard = document.getElementById('scratchCard');
-    const scratchCtx = scratchCard.getContext('2d', { willReadFrequently: true });
-    const scratchTextDiv = document.getElementById('scratchText');
-    const tryAgainBtn = document.getElementById('tryAgainBtn');
-    const effectsCanvas = document.getElementById('effects');
-    const effectsCtx = effectsCanvas.getContext('2d');
+  el('text', { x: LX, y: 268, 'text-anchor': 'middle', fill: '#fbeccb', 'font-size': 15, 'font-weight': 700 }, scene).textContent = 'You';
+  el('text', { x: RX, y: 268, 'text-anchor': 'middle', fill: '#fbeccb', 'font-size': 15, 'font-weight': 700 }, scene).textContent = 'Tito Desx';
 
-    let currentPrize = 0;
-    let revealed = false;
-    let isDrawing = false;
-    let revealThreshold = 45;
-    let confettiParticles = [];
-    let snowParticles = [];
-    let lastPos = null;
+  const ropeInk = el('path', { fill: 'none', stroke: '#2a1608', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, scene);
+  const ropeTan = el('path', { fill: 'none', stroke: '#d8b36a', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, scene);
+  const ropeTwist = el('path', { fill: 'none', stroke: '#8a5a1c', 'stroke-dasharray': '3 6', 'stroke-linecap': 'butt', 'stroke-linejoin': 'round' }, scene);
 
-    const resizeCanvas = () => {
-      effectsCanvas.width = window.innerWidth;
-      effectsCanvas.height = window.innerHeight;
-    };
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+  const FRAY = [[-10,-3,-16,-11],[10,-3,17,-10],[-18,-1,-25,-7],[19,-1,26,-8],[-5,-4,-6,-13],[6,-4,8,-14]];
+  const fray = FRAY.map(() => el('line', { stroke: '#d8b36a', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, scene));
 
-    function random(min, max) { return Math.random() * (max - min) + min; }
+  const hangString = el('line', { stroke: '#fbeccb', 'stroke-width': 1.6 }, scene);
+  const hang = el('g', {}, scene);
+  hang.innerHTML = envMarkup('?');
+  const cloth = el('rect', { width: 10, height: 15, rx: 2, fill: '#c1272d', stroke: '#2a1608', 'stroke-width': 2 }, scene);
 
-    function getPointerPos(e) {
-      const rect = scratchCard.getBoundingClientRect();
-      let clientX, clientY;
+  const armInk = [0, 1].map(() => el('line', { stroke: '#2a1608', 'stroke-width': 12, 'stroke-linecap': 'round' }, scene));
+  const armSkin = [0, 1].map(() => el('line', { stroke: '#c68642', 'stroke-width': 7, 'stroke-linecap': 'round' }, scene));
+  const hands = [0, 1].map(() => el('circle', { r: 6.5, fill: '#c68642', stroke: '#2a1608', 'stroke-width': 2.2 }, scene));
 
-      if (e.touches && e.touches.length > 0) {
-        clientX = e.touches[0].clientX;
-        clientY = e.touches[0].clientY;
-      } else {
-        clientX = e.clientX;
-        clientY = e.clientY;
-      }
+  el('text', { x: 40, y: 468, fill: '#fbeccb', 'font-size': 14, 'font-weight': 700 }, scene).textContent = 'Rope strain';
+  el('rect', { x: 40, y: 478, width: 280, height: 22, rx: 5, fill: '#0d2a1d', stroke: '#2a1608', 'stroke-width': 2.5 }, scene);
+  const gauge = el('rect', { x: 42, y: 480, width: 0, height: 18, rx: 3, fill: '#f2c14e' }, scene);
+  el('path', { d: 'M110 478 v22 M180 478 v22 M250 478 v22', stroke: '#2a1608', 'stroke-width': 2, opacity: .6 }, scene);
+  const plaque = el('g', { id: 'plaque' }, scene);
+  el('path', { d: 'M160 84 L166 46 M200 84 L194 46', stroke: '#fbeccb', 'stroke-width': 1.8 }, plaque);
+  el('rect', { x: 138, y: 82, width: 84, height: 64, rx: 10, fill: '#fbeccb', stroke: '#2a1608', 'stroke-width': 3 }, plaque);
+  el('rect', { x: 144, y: 88, width: 72, height: 52, rx: 6, fill: 'none', stroke: '#d9a441', 'stroke-width': 2 }, plaque);
+  const timerTxt = el('text', { x: 180, y: 123, 'text-anchor': 'middle', 'font-size': 38, 'font-weight': 800, fill: '#2a1608', 'font-family': 'Rockwell, Georgia, serif' }, plaque);
+  timerTxt.textContent = TIME_LIMIT;
+  el('text', { x: 180, y: 136, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#7a5a2a' }, plaque).textContent = 'seconds';
+  const tapsTxt = el('text', { x: 40, y: 528, fill: '#fbeccb', 'font-size': 14, 'font-weight': 700 }, scene);
+  tapsTxt.textContent = 'Taps: 0';
 
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
+  // ---- State ----
+  let titoPower = 1 + rand(-MOOD, MOOD), taps = 0, tension = START, kick = 0, started = false, snapped = false, over = false, hangGone = false, startT = 0;
+  let surgeUntil = 0, nextSurge = 0, snapT0 = 0, lastNow = 0, hero = null, prize = null, msgKey = '';
+  let marker = { x: 200, y: RY };
 
-      const scaleX = scratchCard.width / rect.width;
-      const scaleY = scratchCard.height / rect.height;
+  function place(g, px, a, s) {
+    g.setAttribute('transform', `translate(${px} ${GY}) rotate(${(a * 180 / Math.PI).toFixed(2)}) scale(${s} 1)`);
+    return { x: px + 88 * Math.sin(a), y: GY - 88 * Math.cos(a) };
+  }
+  const lerp = (a, b, t) => a + (b - a) * t;
+  function setMsg(key, text) { if (key !== msgKey) { msgKey = key; msg.textContent = text; } }
 
-      return { x: x * scaleX, y: y * scaleY };
+  function render(now) {
+    const t = tension, surging = now < surgeUntil && started && !snapped;
+    let bY = 0.05 + 0.3 * t / 100 + kick;
+    let bT = 0.33 - 0.45 * t / 100 + (surging ? 0.12 : 0);
+    let e = 0;
+    if (snapped) { e = Math.min(1, (now - snapT0) / 800); e = 1 - Math.pow(1 - e, 3); bY += e * 0.95; bT += e * 1.4; }
+    const shY = place(you, LX, -bY, 1);
+    const shT = place(tito, RX, bT, -1);
+
+    let hL = { ...HL }, hR = { ...HR };
+    if (snapped) {
+      hL = { x: lerp(HL.x, shY.x + 26, e), y: lerp(HL.y, shY.y - 22, e) };
+      hR = { x: lerp(HR.x, shT.x - 26, e), y: lerp(HR.y, shT.y - 22, e) };
     }
+    const mx = 230 - 0.9 * t, my = RY + 14 * (1 - t / 100);
+    marker = { x: mx, y: my };
 
-    function drawScratchOverlay() {
-      scratchCtx.globalCompositeOperation = 'source-over';
-
-      const gradient = scratchCtx.createLinearGradient(0, 0, scratchCard.width, scratchCard.height);
-      gradient.addColorStop(0, '#c62828');
-      gradient.addColorStop(0.5, '#d32f2f');
-      gradient.addColorStop(1, '#b71c1c');
-
-      scratchCtx.fillStyle = gradient;
-      scratchCtx.fillRect(0, 0, scratchCard.width, scratchCard.height);
-
-      scratchCtx.globalCompositeOperation = 'destination-out';
+    let d;
+    if (!snapped) {
+      d = `M${hL.x} ${hL.y} L${mx} ${my} L${hR.x} ${hR.y}`;
+    } else {
+      const eL = { x: lerp(mx, hL.x + 14, e), y: lerp(my, hL.y + 58, e) };
+      const eR = { x: lerp(mx, hR.x - 14, e), y: lerp(my, hR.y + 58, e) };
+      d = `M${hL.x} ${hL.y} Q${(hL.x + eL.x) / 2} ${(hL.y + eL.y) / 2 + 12} ${eL.x} ${eL.y} M${hR.x} ${hR.y} Q${(hR.x + eR.x) / 2} ${(hR.y + eR.y) / 2 + 12} ${eR.x} ${eR.y}`;
     }
+    const w = 8 - 3 * t / 100;
+    ropeInk.setAttribute('d', d); ropeInk.setAttribute('stroke-width', w + 5);
+    ropeTan.setAttribute('d', d); ropeTan.setAttribute('stroke-width', w);
+    ropeTwist.setAttribute('d', d); ropeTwist.setAttribute('stroke-width', w * 0.55);
 
-    function initCard() {
-      const container = scratchCard.parentElement;
-      const rect = container.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      scratchCard.width = rect.width * dpr;
-      scratchCard.height = rect.height * dpr;
-      scratchCard.style.width = rect.width + 'px';
-      scratchCard.style.height = rect.height + 'px';
-
-      scratchCtx.scale(dpr, dpr);
-
-      currentPrize = getWeightedRandomPrize();
-      revealed = false;
-      isDrawing = false;
-      lastPos = null;
-      tryAgainBtn.style.display = 'none';
-      scratchCard.style.display = 'block';
-      scratchTextDiv.style.display = 'block';
-
-      drawScratchOverlay();
-    }
-
-    const BRUSH_SIZE = window.innerWidth < 500 ? 40 : 35;
-    const SAMPLE_RATE = 30;
-
-    function scratch(e) {
-      if (!isDrawing || revealed) return;
-      e.preventDefault();
-
-      const { x, y } = getPointerPos(e);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const adjustedX = x / dpr;
-      const adjustedY = y / dpr;
-
-      scratchCtx.lineWidth = BRUSH_SIZE * 2;
-      scratchCtx.lineCap = 'round';
-      scratchCtx.lineJoin = 'round';
-
-      if (lastPos) {
-        scratchCtx.beginPath();
-        scratchCtx.moveTo(lastPos.x, lastPos.y);
-        scratchCtx.lineTo(adjustedX, adjustedY);
-        scratchCtx.stroke();
-      }
-
-      scratchCtx.beginPath();
-      scratchCtx.arc(adjustedX, adjustedY, BRUSH_SIZE, 0, Math.PI * 2);
-      scratchCtx.fill();
-
-      lastPos = { x: adjustedX, y: adjustedY };
-
-      if (Math.random() < 0.15) {
-        checkReveal();
-      }
-    }
-
-    function checkReveal() {
-      const pixels = scratchCtx.getImageData(0, 0, scratchCard.width, scratchCard.height);
-      let clearedSamples = 0;
-      const totalSamples = Math.floor((pixels.data.length / 4) / SAMPLE_RATE);
-
-      for (let i = 3; i < pixels.data.length; i += (4 * SAMPLE_RATE)) {
-        if (pixels.data[i] === 0) clearedSamples++;
-      }
-
-      const percentage = (clearedSamples / totalSamples) * 100;
-      if (percentage > revealThreshold) revealGift();
-    }
-
-    function revealGift() {
-      if (revealed) return;
-      revealed = true;
-      isDrawing = false;
-
-      scratchCtx.globalCompositeOperation = 'source-over';
-      scratchCtx.clearRect(0, 0, scratchCard.width, scratchCard.height);
-      scratchTextDiv.style.display = 'none';
-
-      const prizeColor = body.classList.contains('dark-mode') ? '#f1c40f' : '#e74c3c';
-      scratchCtx.fillStyle = prizeColor;
-      scratchCtx.textAlign = 'center';
-      scratchCtx.textBaseline = 'middle';
-
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const canvasDisplayWidth = scratchCard.width / dpr;
-      const canvasDisplayHeight = scratchCard.height / dpr;
-
-      const prizeText = `PHP ${currentPrize}.00`;
-      const messageText = messages[currentPrize];
-
-      const baseFontSize = Math.min(canvasDisplayWidth / 8, canvasDisplayHeight / 4);
-      scratchCtx.font = `bold ${baseFontSize}px Arial`;
-
-      const y1 = canvasDisplayHeight / 2 - baseFontSize / 2;
-      scratchCtx.fillText(prizeText, canvasDisplayWidth / 2, y1);
-
-      const messageFontSize = baseFontSize * 0.45;
-      scratchCtx.font = `${messageFontSize}px Arial`;
-      const maxWidth = canvasDisplayWidth * 0.85;
-      const words = messageText.split(' ');
-      let lines = [];
-      let currentLine = words[0];
-
-      for (let i = 1; i < words.length; i++) {
-        let word = words[i];
-        if (scratchCtx.measureText(currentLine + ' ' + word).width < maxWidth) {
-          currentLine += ' ' + word;
-        } else {
-          lines.push(currentLine);
-          currentLine = word;
-        }
-      }
-      lines.push(currentLine);
-
-      const lineHeight = messageFontSize * 1.3;
-      const startY = canvasDisplayHeight / 2 + baseFontSize / 2;
-
-      lines.forEach((line, index) => {
-        scratchCtx.fillText(line, canvasDisplayWidth / 2, startY + index * lineHeight);
-      });
-
-      tryAgainBtn.style.display = 'block';
-      createConfetti();
-
-      if (navigator.vibrate) {
-        navigator.vibrate([100, 50, 100]);
-      }
-    }
-
-    function tryAgain() {
-      confettiParticles = [];
-      effectsCtx.clearRect(0, 0, effectsCanvas.width, effectsCanvas.height);
-      initCard();
-    }
-
-    function handleStart(e) {
-      if (revealed) return;
-      e.preventDefault();
-      isDrawing = true;
-      lastPos = null;
-      scratch(e);
-    }
-
-    function handleMove(e) {
-      if (isDrawing && !revealed) {
-        scratch(e);
-      }
-    }
-
-    function stopDrawing() {
-      isDrawing = false;
-      lastPos = null;
-    }
-
-    scratchCard.addEventListener('mousedown', handleStart);
-    scratchCard.addEventListener('mousemove', handleMove);
-    scratchCard.addEventListener('mouseup', stopDrawing);
-    scratchCard.addEventListener('mouseleave', stopDrawing);
-
-    scratchCard.addEventListener('touchstart', handleStart, { passive: false });
-    scratchCard.addEventListener('touchmove', handleMove, { passive: false });
-    scratchCard.addEventListener('touchend', stopDrawing);
-    scratchCard.addEventListener('touchcancel', stopDrawing);
-
-    darkToggle.addEventListener('click', () => {
-      body.classList.toggle('dark-mode');
-      darkToggle.textContent = body.classList.contains('dark-mode') ? '☀️ Light' : '🌙 Dark';
+    const shown = snapped ? 0 : Math.floor(t / 16) + (t > 60 ? 1 : 0);
+    fray.forEach((ln, i) => {
+      const f = FRAY[i];
+      ln.setAttribute('x1', mx + f[0]); ln.setAttribute('y1', my + f[1]);
+      ln.setAttribute('x2', mx + f[2]); ln.setAttribute('y2', my + f[3]);
+      ln.style.display = i < shown ? '' : 'none';
     });
 
-    function createConfetti() {
-      confettiParticles = [];
-      for (let i = 0; i < 120; i++) {
-        let color = ['#ffc107', '#e74c3c', '#2ecc71', '#3498db', '#9b59b6'][Math.floor(random(0, 5))];
-        confettiParticles.push({
-          x: random(0, effectsCanvas.width),
-          y: random(-effectsCanvas.height, -50),
-          r: random(4, 8),
-          d: random(1, 4),
-          color: color,
-          tilt: random(-15, 15),
-          velocity: random(3, 7),
-          tiltAngle: 0,
-          tiltAngleIncrement: random(0.07, 0.15)
-        });
-      }
-    }
+    const hidden = (snapped || hangGone) ? 'hidden' : 'visible';
+    hang.style.visibility = hidden; hangString.style.visibility = hidden; cloth.style.visibility = hidden;
+    hang.setAttribute('transform', `translate(${mx - 20} ${my + 24}) scale(0.8)`);
+    hangString.setAttribute('x1', mx); hangString.setAttribute('y1', my);
+    hangString.setAttribute('x2', mx); hangString.setAttribute('y2', my + 24);
+    cloth.setAttribute('x', mx - 5); cloth.setAttribute('y', my - 7);
 
-    function createSnow() {
-      snowParticles = [];
-      for (let i = 0; i < 80; i++) {
-        snowParticles.push({
-          x: random(0, effectsCanvas.width),
-          y: random(0, effectsCanvas.height),
-          r: random(1.5, 4),
-          d: random(0.5, 2),
-          angle: random(0, Math.PI * 2)
-        });
-      }
-    }
-
-    function drawEffects() {
-      effectsCtx.clearRect(0, 0, effectsCanvas.width, effectsCanvas.height);
-
-      confettiParticles.forEach(p => {
-        effectsCtx.save();
-        effectsCtx.translate(p.x, p.y);
-        p.tiltAngle += p.tiltAngleIncrement;
-        effectsCtx.rotate((p.tilt + p.tiltAngle) * (Math.PI / 180));
-        effectsCtx.fillStyle = p.color;
-        effectsCtx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.5);
-        effectsCtx.restore();
-
-        p.y += p.velocity;
-        p.x += Math.sin(p.d) * 2;
-        p.d += 0.02;
-
-        if (p.y > effectsCanvas.height + 50) {
-          p.y = -p.r;
-          p.x = random(0, effectsCanvas.width);
-        }
+    const sh = [shY, shT], hd = [hL, hR];
+    [0, 1].forEach(i => {
+      [armInk[i], armSkin[i]].forEach(l => {
+        l.setAttribute('x1', sh[i].x); l.setAttribute('y1', sh[i].y);
+        l.setAttribute('x2', hd[i].x); l.setAttribute('y2', hd[i].y);
       });
-
-      effectsCtx.fillStyle = 'rgba(255,255,255,0.8)';
-      snowParticles.forEach(s => {
-        effectsCtx.beginPath();
-        effectsCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        effectsCtx.fill();
-
-        s.y += s.d;
-        s.angle += 0.01;
-        s.x += Math.sin(s.angle) * 0.6;
-
-        if (s.y > effectsCanvas.height) {
-          s.y = 0;
-          s.x = random(0, effectsCanvas.width);
-        }
-        if (s.x > effectsCanvas.width) s.x = 0;
-        if (s.x < 0) s.x = effectsCanvas.width;
-      });
-
-      requestAnimationFrame(drawEffects);
-    }
-
-    tryAgainBtn.addEventListener('click', tryAgain);
-
-    let resizeTimeout;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(() => {
-        if (!revealed) {
-          initCard();
-        }
-      }, 100);
+      hands[i].setAttribute('cx', hd[i].x); hands[i].setAttribute('cy', hd[i].y);
     });
+    gauge.setAttribute('width', Math.max(0, 276 * Math.min(t, 100) / 100));
+    gauge.setAttribute('fill', t > 65 ? '#e8742a' : '#f2c14e');
+  }
 
-    initCard();
-    createSnow();
-    drawEffects();
-  </script>
+  function frame(now) {
+    const dt = Math.min(0.05, (now - (lastNow || now)) / 1000); lastNow = now;
+    if (!over) {
+      kick *= 0.85;
+      if (started) {
+        const left = Math.max(0, TIME_LIMIT - (now - startT) / 1000);
+        timerTxt.textContent = Math.ceil(left);
+        timerTxt.setAttribute('fill', left <= 5 ? '#c1272d' : '#2a1608');
+        plaque.classList.toggle('late', left <= 5);
+        if (!still && now > nextSurge) { surgeUntil = now + SURGE_LEN * 1000; nextSurge = now + rand(SURGE_GAP[0], SURGE_GAP[1]) * 1000; puff(RX + 6, 1); }
+        const heaving = !still && now < surgeUntil;
+        let drain = still ? 6 : (heaving ? SURGE_DRAIN : DRAIN);
+        drain *= titoPower * (1 + DIG_IN * tension / 100) * (1 + TIRE_UP * (1 - left / TIME_LIMIT));
+        tension = Math.max(0, tension - drain * dt);
+        svg.style.transform = heaving ? `translateX(${(Math.sin(now / 18) * 2).toFixed(1)}px)` : '';
+        if (left <= 3) setMsg('hurry', 'Hurry! Only a few seconds left.');
+        else if (heaving) setMsg('heave', 'Tito Desx heaves! Pull harder!');
+        else if (tension < 18) setMsg('low', 'Tito Desx is winning. Tap faster!');
+        else if (tension < 65) setMsg('mid', 'Keep pulling!');
+        else setMsg('high', 'The rope is fraying. Don\u2019t stop!');
+        if (left <= 0) timeUp();
+      }
+    } else if (!snapped) {
+      tension = Math.max(0, tension - 150 * dt);   // Tito Desx drags the rope back
+    }
+    render(now);
+    requestAnimationFrame(frame);
+  }
+
+  function puff(x, dir) {
+    if (still) return;
+    for (let i = 0; i < 3; i++) {
+      const c = el('circle', { class: 'puff', cx: x + rand(-8, 8), cy: GY - rand(2, 8), r: rand(4, 7), fill: '#e9d9b5' }, scene);
+      c.style.setProperty('--dx', (dir * rand(8, 26)) + 'px');
+      setTimeout(() => c.remove(), 600);
+    }
+  }
+
+  function pull() {
+    if (over) return;
+    if (!started) { started = true; msg.setAttribute('aria-live', 'off'); startT = performance.now(); nextSurge = startT + 800; }
+    tension += TAP_GAIN; kick = still ? 0.03 : 0.12;
+    taps++; tapsTxt.textContent = 'Taps: ' + taps; puff(LX - 6, -1);
+    if (navigator.vibrate) navigator.vibrate(12);
+    if (tension >= 100) { tension = 100; snap(); }
+  }
+
+  function snap() {
+    snapped = true; over = true; snapT0 = performance.now(); svg.style.transform = '';
+    prize = pickPrize();
+    msgKey = 'snap'; msg.textContent = '';
+    pullBtn.style.display = 'none';
+    if (navigator.vibrate) navigator.vibrate([80, 40, 120]);
+
+    hero = el('g', { id: 'hero' }, svg);
+    hero.innerHTML = envMarkup(prize.value);
+    hero.style.transform = `translate(${marker.x - 20}px, ${marker.y + 24}px) scale(0.8)`;
+    void hero.getBoundingClientRect();
+    hero.style.transition = 'transform .5s cubic-bezier(.5,0,1,.6)';
+    hero.style.transform = `translate(${marker.x - 20}px, 372px) scale(0.8)`;
+
+    setTimeout(() => {
+      scene.classList.add('dim');
+      hero.style.transition = 'transform .7s cubic-bezier(.3,1.25,.5,1)';
+      hero.style.transform = 'translate(120px, 216px) scale(2.4)';
+    }, 750);
+    setTimeout(() => hero.classList.add('open'), 1550);
+    setTimeout(() => {
+      msg.setAttribute('aria-live', 'polite'); msg.textContent = prize.msg + ' You got PHP ' + prize.value + '.';
+      againBtn.style.display = 'block';
+    }, 2500);
+  }
+
+  function timeUp() {
+    if (over) return;
+    over = true; svg.style.transform = '';
+    prize = { value: 50, msg: 'Time\u2019s up! Tito Desx held on tight.' };
+    msgKey = 'up'; msg.textContent = 'Time\u2019s up!';
+    timerTxt.textContent = '0'; plaque.classList.remove('late');
+    pullBtn.style.display = 'none';
+    setTimeout(() => {
+      hangGone = true;
+      hero = el('g', { id: 'hero' }, svg);
+      hero.innerHTML = envMarkup(50);
+      hero.style.transform = `translate(${marker.x - 20}px, ${marker.y + 24}px) scale(0.8)`;
+      void hero.getBoundingClientRect();
+      scene.classList.add('dim');
+      hero.style.transition = 'transform .7s cubic-bezier(.3,1.25,.5,1)';
+      hero.style.transform = 'translate(120px, 216px) scale(2.4)';
+    }, 800);
+    setTimeout(() => hero.classList.add('open'), 1700);
+    setTimeout(() => {
+      msg.setAttribute('aria-live', 'polite'); msg.textContent = prize.msg + ' You got PHP 50.';
+      againBtn.style.display = 'block';
+    }, 2600);
+  }
+
+  function reset() {
+    if (hero) hero.remove();
+    hero = null; titoPower = 1 + rand(-MOOD, MOOD); svg.style.transform = ''; snapped = false; over = false; hangGone = false; started = false; tension = START; kick = 0; msgKey = '';
+    timerTxt.textContent = TIME_LIMIT; timerTxt.setAttribute('fill', '#2a1608'); plaque.classList.remove('late');
+    taps = 0; tapsTxt.textContent = 'Taps: 0';
+    scene.classList.remove('dim');
+    againBtn.style.display = 'none'; pullBtn.style.display = 'block';
+    msg.textContent = 'Tap Pull! as fast as you can. The 15 seconds start on your first tap.';
+  }
+
+  pullBtn.addEventListener('pointerdown', e => { e.preventDefault(); pull(); });
+  pullBtn.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); pull(); }
+  });
+  svg.addEventListener('pointerdown', e => { e.preventDefault(); pull(); });
+  againBtn.addEventListener('click', reset);
+  document.addEventListener('contextmenu', e => e.preventDefault());
+
+  requestAnimationFrame(frame);
+</script>
 </body>
-
 </html>
