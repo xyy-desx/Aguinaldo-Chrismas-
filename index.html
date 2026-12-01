@@ -5,68 +5,88 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hilahin mo ang Pamasko MO!</title>
 <style>
-  :root {
-    --ink: #2a1608;
-    --green: #1c4a36;
-    --cream: #fbeccb;
-    --gold: #f2c14e;
-  }
+  :root { --ink:#2a1608; --green:#1c4a36; --cream:#fbeccb; --gold:#f2c14e; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; min-height: 100%; }
+  html { height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
-    min-height: 100vh; padding: 22px 18px 30px;
+    margin: 0; min-height: 100%; min-height: 100dvh;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
     background: var(--green); color: var(--cream);
     font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
     display: flex; flex-direction: column; align-items: center;
     user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow-x: hidden;
   }
-  .wrap { width: 100%; max-width: 420px; }
+  .wrap { width: 100%; max-width: 440px; }
   h1 {
     margin: 0; font-family: Rockwell, "Roboto Slab", "Rockwell Extra Bold", Georgia, serif;
-    font-size: clamp(44px, 14vw, 64px); line-height: 1; font-weight: 800; color: var(--gold); letter-spacing: -.01em;
+    font-size: clamp(30px, 9.5vw, 46px); line-height: 1.05; font-weight: 800; color: var(--gold);
+    letter-spacing: -.01em; text-wrap: balance; overflow-wrap: break-word;
   }
-  .sub { margin: 8px 0 0; font-size: 16px; line-height: 1.4; }
+  .sub { margin: 8px 0 0; font-size: clamp(15px, 4.3vw, 17px); line-height: 1.45; }
 
-  svg#stage { display: block; width: 100%; height: min(56vh, 520px); margin-top: 4px; touch-action: manipulation; }
+  svg#stage { display: block; width: 100%; height: auto; max-height: 56dvh; margin: 6px auto 0; touch-action: manipulation; }
+  @supports not (height: 1dvh) { svg#stage { max-height: 56vh; } }
   #scene { transition: opacity .5s; }
-  #scene.dim { opacity: .15; }
+  #scene.dim { opacity: .06; }
 
   .slip { transition: transform .8s cubic-bezier(.3,1.2,.5,1); }
   .openflap, .closed { transition: opacity .25s; }
   .openflap { opacity: 0; }
-  #hero.open .slip { transform: translateY(-52px); }
+  #hero.open .slip { transform: translateY(-54px); }
   #hero.open .openflap { opacity: 1; }
   #hero.open .closed { opacity: 0; }
 
-  #msg { min-height: 52px; margin: 8px 0 0; font-size: 18px; line-height: 1.4; }
+  #msg:empty { display: none; }
+  #msg { min-height: 0; margin: 8px 0 6px; font-size: clamp(17px, 4.8vw, 20px); line-height: 1.4; }
   .btn {
-    display: block; width: 100%; margin-top: 4px; padding: 14px 22px;
-    border: 3px solid var(--ink); border-radius: 6px; background: var(--cream); color: var(--ink);
-    font: 800 20px Rockwell, "Roboto Slab", Georgia, serif;
+    display: block; width: 100%; min-height: 56px; margin-top: 4px; padding: 14px 22px;
+    border: 3px solid var(--ink); border-radius: 8px; background: var(--cream); color: var(--ink);
+    font: 800 clamp(19px, 5.4vw, 22px) Rockwell, "Roboto Slab", Georgia, serif;
     box-shadow: 4px 4px 0 var(--ink); cursor: pointer; touch-action: manipulation;
   }
-  #pull { padding: 20px; font-size: 30px; background: var(--gold); }
+  #pull { min-height: 76px; padding: 18px; font-size: clamp(26px, 8vw, 32px); background: var(--gold); }
   .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
   .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   #again { display: none; }
 
+  /* Short / landscape screens: put the game and controls side by side */
+  @media (orientation: landscape) and (max-height: 520px) {
+    body { padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
+    .wrap { max-width: 860px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+    .wrap > h1, .wrap > .sub { grid-column: 1; }
+    svg#stage { grid-column: 2; grid-row: 1 / span 5; max-height: calc(100dvh - 24px); margin: 0 auto; }
+    #msg, .btn, .mute { grid-column: 1; }
+    h1 { font-size: 28px; }
+    .sub { font-size: 14px; }
+    #msg { font-size: 16px; min-height: 0; }
+    #pull { min-height: 60px; font-size: 26px; padding: 12px; }
+  }
+
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+  #cheer { position: fixed; left: 50%; top: calc(14% + env(safe-area-inset-top, 0px)); transform: translate(-50%, -50%) scale(0); z-index: 21; pointer-events: none; padding: 10px 22px; border: 3px solid var(--ink); border-radius: 10px; background: var(--gold); color: var(--ink); font: 800 clamp(24px, 8vw, 38px) Rockwell, "Roboto Slab", Georgia, serif; box-shadow: 4px 4px 0 var(--ink); white-space: nowrap; }
+  #cheer.show { animation: pop .6s cubic-bezier(.3,1.5,.5,1) forwards; }
+  @keyframes pop { from { transform: translate(-50%, -50%) scale(0) rotate(-8deg); } to { transform: translate(-50%, -50%) scale(1) rotate(-3deg); } }
+  .bulb { animation: twinkle 1.8s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: .4; } }
+  .flake { animation: fall linear infinite; }
+  @keyframes fall { 0% { transform: translate(0,0); opacity: 0; } 8% { opacity: .9; } 85% { opacity: .9; } 100% { transform: translate(var(--sx), 500px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .bulb { animation: none; } .flake { display: none; } }
+  .bub { transform-box: fill-box; transform-origin: 50% 100%; animation: bpop .28s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes bpop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .bub { animation: none; } }
   #plaque.late { transform-box: fill-box; transform-origin: center; animation: tick 1s ease-in-out infinite; }
   @keyframes tick { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
   .puff { transform-box: fill-box; transform-origin: center; animation: puff .55s ease-out forwards; }
-  @keyframes puff {
-    from { opacity: .75; transform: translate(0, 0) scale(.5); }
-    to { opacity: 0; transform: translate(var(--dx), -16px) scale(1.7); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #scene, .slip, .openflap, .closed { transition-duration: .01s; }
-  }
+  @keyframes puff { from { opacity: .75; transform: translate(0,0) scale(.5); } to { opacity: 0; transform: translate(var(--dx), -16px) scale(1.7); } }
+  @media (prefers-reduced-motion: reduce) { #scene, .slip, .openflap, .closed { transition-duration: .01s; } }
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="cheer" aria-hidden="true">Congrats!</div>
 <div class="wrap">
-  <h1>HIlAHIN MO ANG PAMASKO MO</h1>
-  <p class="sub">Namamasko po! Tito Desx is holding on to your aguinaldo. Pull the rope until it snaps. You have 15 seconds, and he pulls back hard.</p>
+  <h1><span aria-hidden="true">🎄 </span>Hilahin mo ang Pamasko mo!</h1>
+  <p class="sub">Namamasko po! Tito Desx is holding on to your aguinaldo. Pull the rope until it snaps. Your 15 seconds start on your first tap, and he pulls back hard.</p>
 
   <svg id="stage" viewBox="0 0 360 560" role="img" aria-label="Tug of war between you and Tito Desx, with an envelope tied to the middle of the rope">
     <defs>
@@ -74,31 +94,39 @@
     </defs>
     <rect y="430" width="360" height="130" fill="#153a2a"/>
     <line x1="0" y1="430" x2="360" y2="430" stroke="#0d2a1d" stroke-width="4"/>
+    <path d="M0 431 Q22 424 46 430 T96 429 T150 431 T204 428 T258 431 T312 428 T360 430 V438 Q330 442 300 438 T240 440 T180 438 T120 440 T60 438 T0 440 Z" fill="#f4fbff" stroke="#2a1608" stroke-width="2"/>
     <g id="backdrop">
       <circle cx="262" cy="176" r="19" fill="#f6e2a8" stroke="#2a1608" stroke-width="2.5"/>
       <path d="M0 430 Q60 394 120 420 T240 412 T360 418 V430 Z" fill="#17402f"/>
-      <g fill="none" stroke="#123222" stroke-linecap="round">
-        <path d="M18 430 Q26 360 14 300" stroke-width="9"/>
-        <path d="M14 300 Q-4 292 -14 308 M14 300 Q10 282 -2 280 M14 300 Q30 284 44 292 M14 300 Q34 296 46 312" stroke-width="5"/>
-        <path d="M342 430 Q334 360 346 300" stroke-width="9"/>
-        <path d="M346 300 Q364 292 374 308 M346 300 Q350 282 362 280 M346 300 Q330 284 316 292 M346 300 Q326 296 314 312" stroke-width="5"/>
+      <g stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round">
+        <rect x="17" y="416" width="10" height="14" fill="#6b3f1d"/>
+        <polygon points="-4,422 48,422 22,372" fill="#2f7a4f"/>
+        <polygon points="1,388 43,388 22,342" fill="#2f7a4f"/>
+        <polygon points="6,354 38,354 22,312" fill="#2f7a4f"/>
+        <g stroke-width="1.5"><circle cx="12" cy="410" r="3.6" fill="#c1272d"/><circle cx="33" cy="412" r="3.6" fill="#f2c14e"/><circle cx="19" cy="378" r="3.6" fill="#f2c14e"/><circle cx="31" cy="374" r="3.6" fill="#c1272d"/><circle cx="21" cy="340" r="3.2" fill="#c1272d"/><circle cx="28" cy="348" r="3" fill="#3f8fd2"/></g>
       </g>
+      <use href="#star" x="13" y="296" width="18" height="18"/>
+      <g stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round">
+        <rect x="333" y="416" width="10" height="14" fill="#6b3f1d"/>
+        <polygon points="312,422 364,422 338,372" fill="#2f7a4f"/>
+        <polygon points="317,388 359,388 338,342" fill="#2f7a4f"/>
+        <polygon points="322,354 354,354 338,312" fill="#2f7a4f"/>
+        <g stroke-width="1.5"><circle cx="328" cy="410" r="3.6" fill="#c1272d"/><circle cx="349" cy="412" r="3.6" fill="#f2c14e"/><circle cx="335" cy="378" r="3.6" fill="#f2c14e"/><circle cx="347" cy="374" r="3.6" fill="#c1272d"/><circle cx="337" cy="340" r="3.2" fill="#c1272d"/><circle cx="344" cy="348" r="3" fill="#3f8fd2"/></g>
+      </g>
+      <use href="#star" x="329" y="296" width="18" height="18"/>
       <path d="M40 26 V58 M320 26 V58" stroke="#fbeccb" stroke-width="1.5"/>
-      <use href="#star" x="26" y="56" width="28" height="28"/>
-      <use href="#star" x="306" y="56" width="28" height="28"/>
     </g>
     <g id="flags"></g>
+    <g id="snow"></g>
     <g id="scene"></g>
   </svg>
 
-  <p id="msg" aria-live="polite">Tap Pull! as fast as you can. The 15 seconds start on your first tap.</p>
+  <p id="msg" aria-live="polite"></p>
   <button id="pull" class="btn" type="button">Pull!</button>
   <button id="again" class="btn" type="button">Hilahin mo ulit</button>
 </div>
 
 <script>
-  // Prize odds: weights add up to 100, so each weight is a percent.
-  // PHP 50 is no longer in the pool. It is only given when time runs out.
   const PRIZES = [
     { value: 100, weight: 68, msg: "Merry Christmas! Spend it well." },
     { value: 150, weight: 31, msg: "A little extra for you this year." },
@@ -111,18 +139,8 @@
     return PRIZES[0];
   }
 
-  // ---- Tuning (calibrated by simulation) ----
-  // Roughly (15s): 3.5 taps/s never wins, 4 taps/s (60 taps) about 1 in 4, 4.5 taps/s about 8 in 10, 5+ taps/s (75 taps) almost always.
-  const TAP_GAIN = 5;        // strain added per tap (100 snaps the rope)
-  const DRAIN = 7;           // strain Tito Desx takes back per second
-  const SURGE_DRAIN = 22;    // strain taken back per second while he heaves
-  const SURGE_LEN = 0.5;     // seconds each heave lasts
-  const SURGE_GAP = [0.9, 1.6]; // seconds between heaves
-  const DIG_IN = 0.2;        // he resists up to 20% more as the rope nears snapping
-  const TIRE_UP = 0.1;       // and up to 10% more as the clock runs down
-  const MOOD = 0.15;         // each round he is up to 15% stronger or weaker
-  const START = 10;
-  const TIME_LIMIT = 15;     // seconds, starts on the first tap
+  const TAP_GAIN = 5, DRAIN = 7, SURGE_DRAIN = 22, SURGE_LEN = 0.5, SURGE_GAP = [0.9, 1.6];
+  const DIG_IN = 0.2, TIRE_UP = 0.1, MOOD = 0.15, START = 10, TIME_LIMIT = 15;
 
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.getElementById('stage');
@@ -131,6 +149,55 @@
   const pullBtn = document.getElementById('pull');
   const againBtn = document.getElementById('again');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- Sound (synthesized with Web Audio, no files needed) ----
+  let AC = null, muted = false;
+  function audio() {
+    if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) { try { AC = new C(); } catch (e) {} } }
+    if (AC && AC.state === 'suspended') AC.resume();
+    return AC;
+  }
+  function tone(f, dur, type, vol, delay, slide) {
+    if (muted) return;
+    const a = audio(); if (!a) return;
+    const t0 = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.15, t0 + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + dur + 0.03);
+  }
+  function noise(dur, vol, freq, delay) {
+    if (muted) return;
+    const a = audio(); if (!a) return;
+    const n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    s.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq || 1500; g.gain.value = vol || 0.2;
+    s.connect(f); f.connect(g); g.connect(a.destination); s.start(a.currentTime + (delay || 0));
+  }
+  const sfx = {
+    tap(t) { tone(240 + t * 3.5, 0.07, 'square', 0.06); },
+    heave() { tone(95, 0.4, 'sawtooth', 0.07, 0, 60); noise(0.3, 0.12, 300); },
+    tick() { tone(900, 0.07, 'square', 0.06); },
+    snap() { noise(0.3, 0.6, 2800); tone(200, 0.3, 'sawtooth', 0.12, 0, 45); },
+    open() { tone(500, 0.18, 'sine', 0.12, 0, 1100); },
+    win(v) {
+      [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.28, 'triangle', 0.16, i * 0.12));
+      if (v >= 150) [1319, 1568].forEach((f, i) => tone(f, 0.3, 'triangle', 0.14, 0.5 + i * 0.12));
+      if (v >= 200) [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, 0.35, 'triangle', 0.14, 0.8 + i * 0.1));
+    },
+    cheer(v) {
+      for (let i = 0; i < 40; i++) noise(0.07, 0.05, 1500 + Math.random() * 2500, i * 0.05 + Math.random() * 0.03);
+      [[392, 0], [392, 0.12], [392, 0.24], [523, 0.4]].forEach(n => tone(n[0], n[0] === 523 ? 0.5 : 0.11, 'sawtooth', 0.09, n[1]));
+      if (v >= 150) [784, 988, 1175].forEach((f, i) => tone(f, 0.18, 'square', 0.05, 0.9 + i * 0.1));
+      if (v >= 200) for (let i = 0; i < 8; i++) tone(1500 + i * 220, 0.12, 'sine', 0.07, 1.2 + i * 0.07);
+    },
+    jingle() { for (let i = 0; i < 6; i++) tone(2100 + (i % 3) * 300, 0.14, 'sine', 0.05, i * 0.08); },
+    buzz() { tone(150, 0.45, 'sawtooth', 0.1, 0, 70); },
+    lose() { [392, 330, 262].forEach((f, i) => tone(f, 0.3, 'triangle', 0.14, i * 0.18)); }
+  };
 
   const GY = 430, RY = 350, LX = 62, RX = 298, HL = { x: 100, y: RY }, HR = { x: 260, y: RY };
 
@@ -146,9 +213,9 @@
     return `
       <path class="openflap" d="M0 0 L25 -26 L50 0 Z" fill="#8f1a1f" stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round"/>
       <g class="slip">
-        <rect x="5" y="10" width="40" height="56" rx="2" fill="#fff4d6" stroke="#2a1608" stroke-width="2"/>
-        <text x="25" y="26" text-anchor="middle" font-size="8" font-weight="700" fill="#2a1608">PHP</text>
-        <text x="25" y="47" text-anchor="middle" font-size="20" font-weight="800" fill="#c1272d" font-family="Rockwell, Georgia, serif">${amount}</text>
+        <rect x="3" y="8" width="44" height="52" rx="2" fill="#fff4d6" stroke="#2a1608" stroke-width="2"/>
+        <text x="25" y="23" text-anchor="middle" font-size="9" font-weight="700" fill="#2a1608">PHP</text>
+        <text x="25" y="47" text-anchor="middle" font-size="19" font-weight="800" fill="#c1272d" font-family="Rockwell, Georgia, serif" textLength="${String(amount).length * 11}" lengthAdjust="spacingAndGlyphs">${amount}</text>
       </g>
       <rect x="0" y="0" width="50" height="70" rx="4" fill="#c1272d" stroke="#2a1608" stroke-width="2.5"/>
       <rect x="4" y="4" width="42" height="62" rx="2" fill="none" stroke="#f2c14e" stroke-width="1.5"/>
@@ -156,18 +223,36 @@
       <circle class="closed" cx="25" cy="26" r="8" fill="#f2c14e" stroke="#2a1608" stroke-width="2"/>`;
   }
 
-  // Banderitas along the top
   const flags = document.getElementById('flags');
-  const flagColors = ['#c1272d', '#f2c14e', '#fbeccb', '#3f8fd2', '#e8742a'];
+  const flagColors = ['#c1272d', '#f2c14e', '#5fd08a', '#3f8fd2', '#fbeccb'];
   let fd = 'M0 14';
   for (let i = 0; i <= 20; i++) { const u = i / 20; fd += ` L${(u * 360).toFixed(1)} ${(14 + 30 * 4 * u * (1 - u)).toFixed(1)}`; }
   el('path', { d: fd, fill: 'none', stroke: '#fbeccb', 'stroke-width': 1.5 }, flags);
   for (let i = 0; i < 16; i++) {
     const u = (i + 0.5) / 16, x = u * 360, y = 14 + 30 * 4 * u * (1 - u);
-    el('polygon', { points: `${x - 10},${y} ${x + 10},${y} ${x},${y + 24}`, fill: flagColors[i % 5], stroke: '#2a1608', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, flags);
+    const bulb = el('g', { class: 'bulb' }, flags);
+    bulb.style.animationDelay = (-(i % 4) * 0.45) + 's';
+    el('rect', { x: x - 3, y: y - 1, width: 6, height: 6, fill: '#2a1608' }, bulb);
+    el('circle', { cx: x, cy: y + 10, r: 6, fill: flagColors[i % 5], stroke: '#2a1608', 'stroke-width': 1.8 }, bulb);
+    el('circle', { cx: x - 2, cy: y + 8, r: 1.6, fill: '#fff', opacity: .7 }, bulb);
   }
 
-  // ---- Scene: figures, rope, arms, hanging envelope, gauge ----
+  function parol(cx, cy, c1, c2) {
+    const g = el('g', { class: 'bulb' }, document.getElementById('backdrop'));
+    const pts = (R, r, n) => { let o = ''; for (let i = 0; i < n * 2; i++) { const a = Math.PI / n * i - Math.PI / 2, d = i % 2 ? r : R; o += (cx + Math.cos(a) * d).toFixed(1) + ',' + (cy + Math.sin(a) * d).toFixed(1) + ' '; } return o; };
+    el('path', { d: `M${cx - 5} ${cy + 14} L${cx} ${cy + 36} L${cx + 5} ${cy + 14}`, fill: c2, stroke: '#2a1608', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }, g);
+    el('polygon', { points: pts(20, 9, 8), fill: c1, stroke: '#2a1608', 'stroke-width': 2, 'stroke-linejoin': 'round' }, g);
+    el('polygon', { points: pts(11, 5, 8), fill: c2, stroke: '#2a1608', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, g);
+  }
+  parol(40, 82, '#c1272d', '#f2c14e'); parol(320, 82, '#3f8fd2', '#fbeccb');
+  const snowG = document.getElementById('snow');
+  if (!still) for (let i = 0; i < 28; i++) {
+    const c = el('circle', { class: 'flake', cx: rand(0, 360).toFixed(0), cy: -8, r: rand(1.3, 3).toFixed(1), fill: '#fff' }, snowG);
+    c.style.setProperty('--sx', rand(-30, 30).toFixed(0) + 'px');
+    c.style.animationDuration = rand(7, 13).toFixed(1) + 's';
+    c.style.animationDelay = (-rand(0, 12)).toFixed(1) + 's';
+  }
+
   function makeFigure(shirt, hat) {
     const g = el('g', {}, scene);
     const ink = '#2a1608', skin = '#c68642';
@@ -190,8 +275,8 @@
   const you = makeFigure('#3f8fd2', 'cap');
   const tito = makeFigure('#e8742a', 'salakot');
 
-  el('text', { x: LX, y: 268, 'text-anchor': 'middle', fill: '#fbeccb', 'font-size': 15, 'font-weight': 700 }, scene).textContent = 'You';
-  el('text', { x: RX, y: 268, 'text-anchor': 'middle', fill: '#fbeccb', 'font-size': 15, 'font-weight': 700 }, scene).textContent = 'Tito Desx';
+  el('text', { x: LX + 6, y: 262, 'text-anchor': 'middle', fill: '#fbeccb', 'font-size': 19, 'font-weight': 700 }, scene).textContent = 'You';
+  el('text', { x: RX - 14, y: 262, 'text-anchor': 'middle', fill: '#fbeccb', 'font-size': 19, 'font-weight': 700 }, scene).textContent = 'Tito Desx';
 
   const ropeInk = el('path', { fill: 'none', stroke: '#2a1608', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, scene);
   const ropeTan = el('path', { fill: 'none', stroke: '#d8b36a', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, scene);
@@ -209,23 +294,22 @@
   const armSkin = [0, 1].map(() => el('line', { stroke: '#c68642', 'stroke-width': 7, 'stroke-linecap': 'round' }, scene));
   const hands = [0, 1].map(() => el('circle', { r: 6.5, fill: '#c68642', stroke: '#2a1608', 'stroke-width': 2.2 }, scene));
 
-  el('text', { x: 40, y: 468, fill: '#fbeccb', 'font-size': 14, 'font-weight': 700 }, scene).textContent = 'Rope strain';
-  el('rect', { x: 40, y: 478, width: 280, height: 22, rx: 5, fill: '#0d2a1d', stroke: '#2a1608', 'stroke-width': 2.5 }, scene);
-  const gauge = el('rect', { x: 42, y: 480, width: 0, height: 18, rx: 3, fill: '#f2c14e' }, scene);
-  el('path', { d: 'M110 478 v22 M180 478 v22 M250 478 v22', stroke: '#2a1608', 'stroke-width': 2, opacity: .6 }, scene);
+  el('text', { x: 40, y: 466, fill: '#fbeccb', 'font-size': 18, 'font-weight': 700 }, scene).textContent = 'Rope strain';
+  el('rect', { x: 40, y: 476, width: 280, height: 24, rx: 5, fill: '#0d2a1d', stroke: '#2a1608', 'stroke-width': 2.5 }, scene);
+  const gauge = el('rect', { x: 42, y: 478, width: 0, height: 20, rx: 3, fill: '#f2c14e' }, scene);
+  el('path', { d: 'M110 476 v24 M180 476 v24 M250 476 v24', stroke: '#2a1608', 'stroke-width': 2, opacity: .6 }, scene);
   const plaque = el('g', { id: 'plaque' }, scene);
   el('path', { d: 'M160 84 L166 46 M200 84 L194 46', stroke: '#fbeccb', 'stroke-width': 1.8 }, plaque);
-  el('rect', { x: 138, y: 82, width: 84, height: 64, rx: 10, fill: '#fbeccb', stroke: '#2a1608', 'stroke-width': 3 }, plaque);
-  el('rect', { x: 144, y: 88, width: 72, height: 52, rx: 6, fill: 'none', stroke: '#d9a441', 'stroke-width': 2 }, plaque);
+  el('rect', { x: 134, y: 82, width: 92, height: 68, rx: 10, fill: '#fbeccb', stroke: '#2a1608', 'stroke-width': 3 }, plaque);
+  el('rect', { x: 140, y: 88, width: 80, height: 56, rx: 6, fill: 'none', stroke: '#d9a441', 'stroke-width': 2 }, plaque);
   const timerTxt = el('text', { x: 180, y: 123, 'text-anchor': 'middle', 'font-size': 38, 'font-weight': 800, fill: '#2a1608', 'font-family': 'Rockwell, Georgia, serif' }, plaque);
   timerTxt.textContent = TIME_LIMIT;
-  el('text', { x: 180, y: 136, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#7a5a2a' }, plaque).textContent = 'seconds';
-  const tapsTxt = el('text', { x: 40, y: 528, fill: '#fbeccb', 'font-size': 14, 'font-weight': 700 }, scene);
+  el('text', { x: 180, y: 138, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#6a4a1e' }, plaque).textContent = 'seconds';
+  const tapsTxt = el('text', { x: 40, y: 532, fill: '#fbeccb', 'font-size': 18, 'font-weight': 700 }, scene);
   tapsTxt.textContent = 'Taps: 0';
 
-  // ---- State ----
   let titoPower = 1 + rand(-MOOD, MOOD), taps = 0, tension = START, kick = 0, started = false, snapped = false, over = false, hangGone = false, startT = 0;
-  let surgeUntil = 0, nextSurge = 0, snapT0 = 0, lastNow = 0, hero = null, prize = null, msgKey = '';
+  let lastSec = 15, surgeUntil = 0, nextSurge = 0, snapT0 = 0, lastNow = 0, hero = null, prize = null, msgKey = '';
   let marker = { x: 200, y: RY };
 
   function place(g, px, a, s) {
@@ -301,21 +385,20 @@
         timerTxt.textContent = Math.ceil(left);
         timerTxt.setAttribute('fill', left <= 5 ? '#c1272d' : '#2a1608');
         plaque.classList.toggle('late', left <= 5);
-        if (!still && now > nextSurge) { surgeUntil = now + SURGE_LEN * 1000; nextSurge = now + rand(SURGE_GAP[0], SURGE_GAP[1]) * 1000; puff(RX + 6, 1); }
+        const sec = Math.ceil(left);
+        if (left <= 5 && sec !== lastSec && sec > 0) sfx.tick();
+        lastSec = sec;
+        if (!still && now > nextSurge) { surgeUntil = now + SURGE_LEN * 1000; nextSurge = now + rand(SURGE_GAP[0], SURGE_GAP[1]) * 1000; puff(RX + 6, 1); sfx.heave(); }
         const heaving = !still && now < surgeUntil;
         let drain = still ? 6 : (heaving ? SURGE_DRAIN : DRAIN);
         drain *= titoPower * (1 + DIG_IN * tension / 100) * (1 + TIRE_UP * (1 - left / TIME_LIMIT));
         tension = Math.max(0, tension - drain * dt);
         svg.style.transform = heaving ? `translateX(${(Math.sin(now / 18) * 2).toFixed(1)}px)` : '';
-        if (left <= 3) setMsg('hurry', 'Hurry! Only a few seconds left.');
-        else if (heaving) setMsg('heave', 'Tito Desx heaves! Pull harder!');
-        else if (tension < 18) setMsg('low', 'Tito Desx is winning. Tap faster!');
-        else if (tension < 65) setMsg('mid', 'Keep pulling!');
-        else setMsg('high', 'The rope is fraying. Don\u2019t stop!');
+        chatter(now, left, heaving);
         if (left <= 0) timeUp();
       }
     } else if (!snapped) {
-      tension = Math.max(0, tension - 150 * dt);   // Tito Desx drags the rope back
+      tension = Math.max(0, tension - 150 * dt);
     }
     render(now);
     requestAnimationFrame(frame);
@@ -330,12 +413,115 @@
     }
   }
 
+  // ---- Speech bubbles above the characters (Tagalog banter) ----
+  const L = {
+    idleT: ["O, gusto mo ng pamasko? Hilahin mo nang malakas!",
+            "Hilahin mo nang malakas. Pindot nang pindot, hehe.",
+            "Pamasko? Sige, hilahin mo muna nang malakas 'to!"],
+    idleY: ["Namamasko po, Tito!", "Tito, Merry Christmas po! Pamasko ko po?", "Tito naman, pasko na po, oh!"],
+    low:   { tito: ["Ay, ang hina naman niyan!", "Hindi mo makukuha 'to.", "Hila ba 'yan? Parang kiliti lang, e.",
+                    "Kumain ka muna ng noche buena, mahina ka pa!", "Wala pa 'yan sa lakas ko, hehe.", "Sige lang, magdasal ka na lang.", "Matagal pa 'to."],
+             you:  ["Ang hirap naman nito!", "Tito naman, ang lakas mo!", "Ay, ang bigat!", "Hirap, pero kaya ko 'to.", "Tito, wala pa nga akong almusal!"] },
+    mid:   { tito: ["Aba, may lakas ka pala!", "Teka, bakit ang lakas mo ngayon?", "Hindi pa rin, hindi pa rin!", "Hay, ang kulit mo talaga.", "Wala pa ring pamasko!", "Hmm, sino nagpakain sa 'yo nito?"],
+             you:  ["Sige lang, kaya 'to!", "Tito, ibigay mo na po!", "Hila pa, hila pa!", "Hindi ako titigil, Tito!", "Isang pamasko lang naman po, e!"] },
+    high:  { tito: ["Ay teka, teka! Ang hirap naman nito!", "Naku, mapupunit na 'yung lubid!", "Huwag muna, huwag muna!", "Ay, ayan na ba 'yon?", "Sandali lang, nangangalay na 'ko!"],
+             you:  ["Malapit na, Tito!", "Konti na lang!", "Ayan na, ayan na!", "Bitaw ka na po, Tito!"] },
+    hurry: { tito: ["Ubos na oras mo. Hehe.", "Ayan, wala kang pamasko!", "Sabi ko sa 'yo, hindi mo kaya 'to."],
+             you:  ["Teka, teka, kaunti pa!", "Pamasko ko 'yan, Tito!", "Wag muna po, please!"] },
+    heave: { tito: ["Hnnngg! Akin 'to!", "Heto na, hila ng matanda!", "Hindi ka mananalo sa 'kin!"],
+             you:  ["Ahh! Ang lakas niya!", "Waaah, ang bigat!"] },
+    snapT: ["Ay, naputol! Pambihira naman!", "Naku, 'yung pamasko ko!", "Ay, putol! Sayang 'yung lubid."],
+    snapY: ["Yehey! Pamasko ko na 'to!", "Salamat po, Tito!", "Sabi ko sa 'yo, e!"],
+    upT:   ["Hehe, sa 'kin na lang 'to!", "Sayang. Balik ka na lang Next YEAR.", "Ayan, ubos na oras mo!"],
+    upY:   ["Tito naman, sige na po...", "Ang daya mo naman, Tito!", "Hmp, bawi ako sa susunod!"]
+  };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const bubHost = { you: el('g', {}, scene), tito: el('g', {}, scene) };
+  function say(who, text) {
+    const host = bubHost[who]; host.textContent = '';
+    if (!text) return;
+    const isYou = who === 'you', bw = 150, bx = isYou ? 4 : 206, tx = isYou ? 62 : 298, bottom = 236;
+    const g = el('g', { class: 'bub' }, host);
+    const fill = isYou ? '#fbeccb' : '#ffd98a';
+    const rect = el('rect', { x: bx, width: bw, rx: 12, fill, stroke: '#2a1608', 'stroke-width': 2.5 }, g);
+    el('path', { d: `M${tx - 8} ${bottom - 1} L${tx} ${bottom + 12} L${tx + 8} ${bottom - 1}`, fill, stroke: '#2a1608', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g);
+    el('rect', { x: tx - 6.5, y: bottom - 3, width: 13, height: 5, fill }, g);
+    const t = el('text', { 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#2a1608' }, g);
+    const lines = []; let line = '';
+    text.split(' ').forEach(w => {
+      const test = line ? line + ' ' + w : w;
+      t.textContent = test;
+      const len = t.getComputedTextLength() || test.length * 7.8;
+      if (len > bw - 16 && line) { lines.push(line); line = w; } else line = test;
+    });
+    lines.push(line); t.textContent = '';
+    const h = lines.length * 17 + 14, top = bottom - h;
+    rect.setAttribute('y', top); rect.setAttribute('height', h); t.setAttribute('y', top + 19);
+    lines.forEach((l, i) => { const ts = el('tspan', { x: bx + bw / 2, dy: i ? 17 : 0 }, t); ts.textContent = l; });
+  }
+  function idle() { say('you', pick(L.idleY)); say('tito', pick(L.idleT)); }
+
+  let tNext = 0, yNext = 0, hNext = 0, wasHeave = false;
+  const lastSaid = { tito: '', you: '' };
+  function fresh(arr, who) {
+    let l, n = 0;
+    do { l = pick(arr); n++; } while (arr.length > 1 && l === lastSaid[who] && n < 8);
+    lastSaid[who] = l; return l;
+  }
+  function chatter(now, left, heaving) {
+    const st = left <= 3 ? 'hurry' : tension < 18 ? 'low' : tension < 65 ? 'mid' : 'high';
+    if (heaving && !wasHeave && now > hNext) {
+      say('tito', fresh(L.heave.tito, 'tito')); say('you', fresh(L.heave.you, 'you'));
+      hNext = now + 5500; tNext = now + 3200; yNext = now + 3800;
+    }
+    wasHeave = heaving;
+    if (now > tNext) { say('tito', fresh(L[st].tito, 'tito')); tNext = now + 3800; }
+    if (now > yNext) { say('you', fresh(L[st].you, 'you')); yNext = now + 4300; }
+  }
+
+  // ---- Confetti + congrats banner ----
+  const fx = document.getElementById('fx'), fctx = fx.getContext('2d'), cheer = document.getElementById('cheer');
+  let parts = [], fxRun = false, fxLast = 0;
+  const CONF = ['#c1272d', '#f2c14e', '#fbeccb', '#3f8fd2', '#e8742a', '#5fd08a'];
+  function sizeFx() { const r = window.devicePixelRatio || 1; fx.width = innerWidth * r; fx.height = innerHeight * r; fctx.setTransform(r, 0, 0, r, 0, 0); }
+  sizeFx(); addEventListener('resize', sizeFx);
+  function burst(n, x, y, spread, power) {
+    for (let i = 0; i < Math.round(n); i++) {
+      const a = -Math.PI / 2 + rand(-spread, spread), sp = rand(power * 0.45, power);
+      parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, w: rand(6, 11), h: rand(4, 7), r: rand(0, 6.28), vr: rand(-8, 8), c: CONF[i % CONF.length], life: rand(2.4, 3.6), t: 0 });
+    }
+    if (!fxRun) { fxRun = true; fxLast = performance.now(); requestAnimationFrame(fxLoop); }
+  }
+  function fxLoop(now) {
+    const dt = Math.min(0.05, (now - fxLast) / 1000); fxLast = now;
+    fctx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.t < p.life && p.y < innerHeight + 40);
+    for (const p of parts) {
+      p.t += dt; p.vy += 900 * dt; p.vx *= 0.992; p.vy *= 0.992; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+      fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.r); fctx.globalAlpha = Math.min(1, (p.life - p.t) * 2);
+      fctx.fillStyle = p.c; fctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); fctx.restore();
+    }
+    if (parts.length) requestAnimationFrame(fxLoop); else { fxRun = false; fctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  function celebrate(v) {
+    cheer.textContent = v >= 200 ? 'JACKPOT!' : v >= 150 ? 'Congrats!' : v >= 100 ? 'Maligayang Pasko!' : 'Salamat po!';
+    cheer.classList.remove('show'); void cheer.offsetWidth; cheer.classList.add('show');
+    sfx.cheer(v);
+    if (still) return;
+    const w = innerWidth, h = innerHeight, k = v >= 200 ? 3 : v >= 150 ? 2 : v >= 100 ? 1.4 : 0.5;
+    burst(55 * k, w * 0.2, h * 0.9, 0.6, 1100); burst(55 * k, w * 0.8, h * 0.9, 0.6, 1100); burst(45 * k, w / 2, h * 0.65, 1.2, 850);
+    if (v >= 150) setTimeout(() => { burst(70, w * 0.3, h * 0.95, 0.5, 1150); burst(70, w * 0.7, h * 0.95, 0.5, 1150); }, 500);
+    if (v >= 200) setTimeout(() => burst(130, w / 2, h * 0.5, 3.1, 900), 900);
+    if (navigator.vibrate) navigator.vibrate(v >= 100 ? [60, 30, 60, 30, 120] : 40);
+  }
+
   function pull() {
     if (over) return;
-    if (!started) { started = true; msg.setAttribute('aria-live', 'off'); startT = performance.now(); nextSurge = startT + 800; }
+    if (!started) { started = true; msg.setAttribute('aria-live', 'off'); startT = performance.now(); nextSurge = startT + 800; tNext = startT + 2400; yNext = startT + 3800; hNext = startT + 3200; wasHeave = false; sfx.jingle(); }
     tension += TAP_GAIN; kick = still ? 0.03 : 0.12;
     taps++; tapsTxt.textContent = 'Taps: ' + taps; puff(LX - 6, -1);
     if (navigator.vibrate) navigator.vibrate(12);
+    sfx.tap(tension);
     if (tension >= 100) { tension = 100; snap(); }
   }
 
@@ -345,6 +531,7 @@
     msgKey = 'snap'; msg.textContent = '';
     pullBtn.style.display = 'none';
     if (navigator.vibrate) navigator.vibrate([80, 40, 120]);
+    sfx.snap(); say('tito', pick(L.snapT)); say('you', pick(L.snapY));
 
     hero = el('g', { id: 'hero' }, svg);
     hero.innerHTML = envMarkup(prize.value);
@@ -357,12 +544,13 @@
       scene.classList.add('dim');
       hero.style.transition = 'transform .7s cubic-bezier(.3,1.25,.5,1)';
       hero.style.transform = 'translate(120px, 216px) scale(2.4)';
-    }, 750);
-    setTimeout(() => hero.classList.add('open'), 1550);
+    }, 1300);
+    setTimeout(() => { hero.classList.add('open'); sfx.open(); celebrate(prize.value); }, 2100);
     setTimeout(() => {
       msg.setAttribute('aria-live', 'polite'); msg.textContent = prize.msg + ' You got PHP ' + prize.value + '.';
       againBtn.style.display = 'block';
-    }, 2500);
+    sfx.win(prize.value);
+    }, 3050);
   }
 
   function timeUp() {
@@ -370,7 +558,7 @@
     over = true; svg.style.transform = '';
     prize = { value: 50, msg: 'Time\u2019s up! Tito Desx held on tight.' };
     msgKey = 'up'; msg.textContent = 'Time\u2019s up!';
-    timerTxt.textContent = '0'; plaque.classList.remove('late');
+    timerTxt.textContent = '0'; plaque.classList.remove('late'); sfx.buzz(); say('tito', pick(L.upT)); say('you', pick(L.upY));
     pullBtn.style.display = 'none';
     setTimeout(() => {
       hangGone = true;
@@ -381,22 +569,23 @@
       scene.classList.add('dim');
       hero.style.transition = 'transform .7s cubic-bezier(.3,1.25,.5,1)';
       hero.style.transform = 'translate(120px, 216px) scale(2.4)';
-    }, 800);
-    setTimeout(() => hero.classList.add('open'), 1700);
+    }, 1300);
+    setTimeout(() => { hero.classList.add('open'); sfx.open(); celebrate(50); }, 2200);
     setTimeout(() => {
       msg.setAttribute('aria-live', 'polite'); msg.textContent = prize.msg + ' You got PHP 50.';
       againBtn.style.display = 'block';
-    }, 2600);
+    sfx.lose();
+    }, 3100);
   }
 
   function reset() {
     if (hero) hero.remove();
     hero = null; titoPower = 1 + rand(-MOOD, MOOD); svg.style.transform = ''; snapped = false; over = false; hangGone = false; started = false; tension = START; kick = 0; msgKey = '';
     timerTxt.textContent = TIME_LIMIT; timerTxt.setAttribute('fill', '#2a1608'); plaque.classList.remove('late');
-    taps = 0; tapsTxt.textContent = 'Taps: 0';
-    scene.classList.remove('dim');
+    taps = 0; lastSec = 15; tapsTxt.textContent = 'Taps: 0';
+    scene.classList.remove('dim'); cheer.classList.remove('show'); parts = [];
     againBtn.style.display = 'none'; pullBtn.style.display = 'block';
-    msg.textContent = 'Tap Pull! as fast as you can. The 15 seconds start on your first tap.';
+    msg.textContent = ''; idle();
   }
 
   pullBtn.addEventListener('pointerdown', e => { e.preventDefault(); pull(); });
@@ -406,6 +595,7 @@
   svg.addEventListener('pointerdown', e => { e.preventDefault(); pull(); });
   againBtn.addEventListener('click', reset);
   document.addEventListener('contextmenu', e => e.preventDefault());
+  idle();
 
   requestAnimationFrame(frame);
 </script>
