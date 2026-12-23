@@ -86,7 +86,7 @@
 <div id="cheer" aria-hidden="true">Congrats!</div>
 <div class="wrap">
   <h1><span aria-hidden="true">🎄 </span>Hilahin mo ang Pamasko mo!</h1>
-  <p class="sub">Namamasko po! Tito Desx is holding on to your aguinaldo. Pull the rope until it snaps. Your 15 seconds start on your first tap, and he pulls back hard.</p>
+  <p class="sub">Namamasko po! Tito Desx is holding on to your aguinaldo. Pull the rope until it snaps. Your 5 seconds start on your first tap, and he pulls back hard.</p>
 
   <svg id="stage" viewBox="0 0 360 560" role="img" aria-label="Tug of war between you and Tito Desx, with an envelope tied to the middle of the rope">
     <defs>
@@ -140,7 +140,7 @@
   }
 
   const TAP_GAIN = 5, DRAIN = 7, SURGE_DRAIN = 22, SURGE_LEN = 0.5, SURGE_GAP = [0.9, 1.6];
-  const DIG_IN = 0.2, TIRE_UP = 0.1, MOOD = 0.15, START = 10, TIME_LIMIT = 15;
+  const DIG_IN = 0.2, TIRE_UP = 0.1, MOOD = 0.15, START = 10, TIME_LIMIT = 5;
 
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.getElementById('stage');
@@ -309,7 +309,7 @@
   tapsTxt.textContent = 'Taps: 0';
 
   let titoPower = 1 + rand(-MOOD, MOOD), taps = 0, tension = START, kick = 0, started = false, snapped = false, over = false, hangGone = false, startT = 0;
-  let lastSec = 15, surgeUntil = 0, nextSurge = 0, snapT0 = 0, lastNow = 0, hero = null, prize = null, msgKey = '';
+  let lastSec = TIME_LIMIT, surgeUntil = 0, nextSurge = 0, snapT0 = 0, lastNow = 0, hero = null, prize = null, msgKey = '';
   let marker = { x: 200, y: RY };
 
   function place(g, px, a, s) {
@@ -383,10 +383,10 @@
       if (started) {
         const left = Math.max(0, TIME_LIMIT - (now - startT) / 1000);
         timerTxt.textContent = Math.ceil(left);
-        timerTxt.setAttribute('fill', left <= 5 ? '#c1272d' : '#2a1608');
-        plaque.classList.toggle('late', left <= 5);
+        timerTxt.setAttribute('fill', left <= 2 ? '#c1272d' : '#2a1608');
+        plaque.classList.toggle('late', left <= 2);
         const sec = Math.ceil(left);
-        if (left <= 5 && sec !== lastSec && sec > 0) sfx.tick();
+        if (left <= 2 && sec !== lastSec && sec > 0) sfx.tick();
         lastSec = sec;
         if (!still && now > nextSurge) { surgeUntil = now + SURGE_LEN * 1000; nextSurge = now + rand(SURGE_GAP[0], SURGE_GAP[1]) * 1000; puff(RX + 6, 1); sfx.heave(); }
         const heaving = !still && now < surgeUntil;
@@ -469,7 +469,7 @@
     lastSaid[who] = l; return l;
   }
   function chatter(now, left, heaving) {
-    const st = left <= 3 ? 'hurry' : tension < 18 ? 'low' : tension < 65 ? 'mid' : 'high';
+    const st = left <= 1.5 ? 'hurry' : tension < 18 ? 'low' : tension < 65 ? 'mid' : 'high';
     if (heaving && !wasHeave && now > hNext) {
       say('tito', fresh(L.heave.tito, 'tito')); say('you', fresh(L.heave.you, 'you'));
       hNext = now + 5500; tNext = now + 3200; yNext = now + 3800;
@@ -549,7 +549,7 @@
     setTimeout(() => {
       msg.setAttribute('aria-live', 'polite'); msg.textContent = prize.msg + ' You got PHP ' + prize.value + '.';
       againBtn.style.display = 'block';
-    sfx.win(prize.value);
+      sfx.win(prize.value);
     }, 3050);
   }
 
@@ -574,7 +574,7 @@
     setTimeout(() => {
       msg.setAttribute('aria-live', 'polite'); msg.textContent = prize.msg + ' You got PHP 50.';
       againBtn.style.display = 'block';
-    sfx.lose();
+      sfx.lose();
     }, 3100);
   }
 
@@ -582,7 +582,7 @@
     if (hero) hero.remove();
     hero = null; titoPower = 1 + rand(-MOOD, MOOD); svg.style.transform = ''; snapped = false; over = false; hangGone = false; started = false; tension = START; kick = 0; msgKey = '';
     timerTxt.textContent = TIME_LIMIT; timerTxt.setAttribute('fill', '#2a1608'); plaque.classList.remove('late');
-    taps = 0; lastSec = 15; tapsTxt.textContent = 'Taps: 0';
+    taps = 0; lastSec = TIME_LIMIT; tapsTxt.textContent = 'Taps: 0';
     scene.classList.remove('dim'); cheer.classList.remove('show'); parts = [];
     againBtn.style.display = 'none'; pullBtn.style.display = 'block';
     msg.textContent = ''; idle();
