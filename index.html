@@ -79,25 +79,98 @@
   .puff { transform-box: fill-box; transform-origin: center; animation: puff .55s ease-out forwards; }
   @keyframes puff { from { opacity: .75; transform: translate(0,0) scale(.5); } to { opacity: 0; transform: translate(var(--dx), -16px) scale(1.7); } }
   @media (prefers-reduced-motion: reduce) { #scene, .slip, .openflap, .closed { transition-duration: .01s; } }
+
+  /* Fit one screen: the stage takes whatever height is left */
+  @media (orientation: portrait), (min-height: 521px) {
+    body { height: 100vh; height: 100dvh; overflow-y: auto; }
+    .wrap { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; max-width: 560px; }
+    .wrap > * { flex-shrink: 0; }
+    svg#stage { flex: 1 1 0; min-height: 250px; max-height: none; }
+    h1 { font-size: clamp(24px, min(8.5vw, 5.5vh), 46px); }
+    .sub { font-size: clamp(13px, min(4vw, 2.2vh), 17px); }
+    #pull { min-height: clamp(56px, 10vh, 76px); padding: 10px; }
+  }
+
+  /* Phones held upright: big play area, big thumb button */
+  @media (orientation: portrait) and (max-width: 600px) {
+    body { touch-action: manipulation; padding-left: 8px; padding-right: 8px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+    h1 { font-size: clamp(22px, 7vw, 32px); text-align: center; }
+    .sub { text-align: center; font-size: 13px; line-height: 1.35; }
+    body.playing .sub { display: none; }
+    svg#stage { min-height: 280px; }
+    #msg { text-align: center; font-size: 16px; }
+    #pull { min-height: clamp(84px, 14vh, 120px); font-size: 36px; border-radius: 16px; }
+    #again { min-height: 68px; border-radius: 16px; }
+  }
+
+  /* Let the scenery run to both screen edges */
+  .side { display: none; }
+  @media (orientation: portrait) {
+    svg#stage { overflow: visible; }
+    .side { display: inline; }
+  }
+  @media (orientation: portrait) and (max-width: 600px) {
+    #pull { min-height: clamp(72px, 10vh, 96px); }
+  }
+
+  /* Buttons: always on screen, shadow inside the edge, visible press */
+  .btn { width: calc(100% - 4px); margin-left: 0; margin-right: 4px; flex-shrink: 0; line-height: 1.15; }
+  .btn.down { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  @media (orientation: portrait) {
+    svg#stage { min-height: 140px; }
+    #pull, #again { margin-top: 8px; margin-bottom: 4px; }
+  }
+
+  /* Whole background fades evenly behind the prize */
+  #stage > * { transition: opacity .5s; }
+  #stage.dim > :not(#hero):not(defs) { opacity: .25; }
+  #stage.dim > #scene { opacity: .08; }
+  /* Fixed-height control area, so nothing jumps when buttons swap */
+  #dock { display: flex; flex-direction: column; justify-content: flex-end; min-height: 140px; }
+  @media (orientation: landscape) and (max-height: 520px) { #dock { grid-column: 1; min-height: 0; } }
+
+  #intro { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(13,42,29,.92); overflow-y: auto; }
+  #intro .card { width: 100%; max-width: 360px; margin: auto; text-align: center; }
+  #intro .big { font-size: 72px; animation: tick 1.2s ease-in-out infinite; }
+  #intro h2 { font: 800 clamp(30px, 9vw, 40px)/1.1 Rockwell, "Roboto Slab", Georgia, serif; color: var(--gold); margin: 8px 0 12px; }
+  #intro p { font-size: 17px; line-height: 1.45; margin: 0 0 20px; }
+  #start { background: var(--gold); min-height: 76px; font-size: 28px; }
+  @media (prefers-reduced-motion: reduce) { #intro .big { animation: none; } }
+
+  /* Ground continues down behind the controls */
+  @media (orientation: portrait) {
+    #dock { position: relative; z-index: 1; background: #153a2a; box-shadow: 0 0 0 100vmax #153a2a; clip-path: inset(0 -100vmax -100vmax); }
+    #stage.dim ~ #dock { background: transparent; box-shadow: none; }
+  }
 </style>
 </head>
 <body>
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="card">
+    <div class="big" aria-hidden="true">🎁</div>
+    <h2 id="introTitle">Hilahin mo ang Pamasko mo!</h2>
+    <p>Tap fast and snap the rope before Tito Desx wins. You only get 5 seconds!</p>
+    <button id="start" class="btn" type="button">Start game</button>
+  </div>
+</div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="cheer" aria-hidden="true">Congrats!</div>
 <div class="wrap">
   <h1><span aria-hidden="true">🎄 </span>Hilahin mo ang Pamasko mo!</h1>
   <p class="sub">Namamasko po! Tito Desx is holding on to your aguinaldo. Pull the rope until it snaps. Your 5 seconds start on your first tap, and he pulls back hard.</p>
 
-  <svg id="stage" viewBox="0 0 360 560" role="img" aria-label="Tug of war between you and Tito Desx, with an envelope tied to the middle of the rope">
+  <svg id="stage" preserveAspectRatio="xMidYMax meet" viewBox="0 0 360 545" role="img" aria-label="Tug of war between you and Tito Desx, with an envelope tied to the middle of the rope">
     <defs>
       <symbol id="star" viewBox="0 0 24 24"><polygon fill="#f2c14e" stroke="#2a1608" stroke-width="1.6" stroke-linejoin="round" points="12,1.5 15,9 22.5,9 16.5,14 18.8,22 12,17.3 5.2,22 7.5,14 1.5,9 9,9"/></symbol>
     </defs>
-    <rect y="430" width="360" height="130" fill="#153a2a"/>
-    <line x1="0" y1="430" x2="360" y2="430" stroke="#0d2a1d" stroke-width="4"/>
-    <path d="M0 431 Q22 424 46 430 T96 429 T150 431 T204 428 T258 431 T312 428 T360 430 V438 Q330 442 300 438 T240 440 T180 438 T120 440 T60 438 T0 440 Z" fill="#f4fbff" stroke="#2a1608" stroke-width="2"/>
+    <rect x="-800" y="430" width="1960" height="115" fill="#153a2a"/>
+    <line x1="-800" y1="430" x2="1160" y2="430" stroke="#0d2a1d" stroke-width="4"/>
+    <path id="snowline" d="M0 431 Q22 424 46 430 T96 429 T150 431 T204 428 T258 431 T312 428 T360 430 V438 Q330 442 300 438 T240 440 T180 438 T120 440 T60 438 T0 440 Z" fill="#f4fbff" stroke="#2a1608" stroke-width="2"/>
+    <use href="#snowline" x="-360"/><use href="#snowline" x="360"/>
+    <use class="side" href="#flags" x="-360"/><use class="side" href="#flags" x="360"/>
     <g id="backdrop">
-      <circle cx="262" cy="176" r="19" fill="#f6e2a8" stroke="#2a1608" stroke-width="2.5"/>
-      <path d="M0 430 Q60 394 120 420 T240 412 T360 418 V430 Z" fill="#17402f"/>
+      <circle cx="92" cy="126" r="19" fill="#f6e2a8" stroke="#2a1608" stroke-width="2.5"/>
+      <path d="M-360 430 Q-300 394 -240 420 T-120 412 T0 430 Q60 394 120 420 T240 412 T360 430 Q420 394 480 420 T600 412 T720 430 Z" fill="#17402f"/>
       <g stroke="#2a1608" stroke-width="2.5" stroke-linejoin="round">
         <rect x="17" y="416" width="10" height="14" fill="#6b3f1d"/>
         <polygon points="-4,422 48,422 22,372" fill="#2f7a4f"/>
@@ -121,9 +194,11 @@
     <g id="scene"></g>
   </svg>
 
+  <div id="dock">
   <p id="msg" aria-live="polite"></p>
   <button id="pull" class="btn" type="button">Pull!</button>
   <button id="again" class="btn" type="button">Hilahin mo ulit</button>
+  </div>
 </div>
 
 <script>
@@ -254,22 +329,42 @@
   }
 
   function makeFigure(shirt, hat) {
-    const g = el('g', {}, scene);
-    const ink = '#2a1608', skin = '#c68642';
-    el('path', { d: 'M-9 0 L-2 -52 M12 0 L3 -52', stroke: ink, 'stroke-width': 13, 'stroke-linecap': 'round', fill: 'none' }, g);
-    el('path', { d: 'M-9 0 L-2 -52 M12 0 L3 -52', stroke: '#4a3b2a', 'stroke-width': 8, 'stroke-linecap': 'round', fill: 'none' }, g);
-    el('rect', { x: -13, y: -96, width: 26, height: 48, rx: 8, fill: shirt, stroke: ink, 'stroke-width': 2.5 }, g);
-    el('circle', { cx: 2, cy: -112, r: 13, fill: skin, stroke: ink, 'stroke-width': 2.5 }, g);
-    el('circle', { cx: 8, cy: -113, r: 1.8, fill: ink }, g);
-    el('path', { d: 'M7 -104 H13', stroke: ink, 'stroke-width': 2, 'stroke-linecap': 'round' }, g);
-    if (hat === 'cap') {
-      el('polygon', { points: '-12,-118 16,-118 -2,-146', fill: '#c1272d', stroke: ink, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, g);
-      el('rect', { x: -14, y: -123, width: 32, height: 8, rx: 3, fill: '#fbeccb', stroke: ink, 'stroke-width': 2 }, g);
-      el('circle', { cx: -2, cy: -148, r: 4.5, fill: '#fbeccb', stroke: ink, 'stroke-width': 2 }, g);
-    } else {
-      el('polygon', { points: '-17,-119 2,-139 21,-119', fill: '#d9a441', stroke: ink, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, g);
-      el('path', { d: 'M-2 -128 L6 -125', stroke: ink, 'stroke-width': 1.4, opacity: .5 }, g);
-    }
+    const g = el('g', {}, scene), kid = hat === 'cap';
+    const k = '#2a1608', skin = kid ? '#d99a5b' : '#d4975c';
+    const o = `stroke="${k}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
+    const legs = `
+      <path d="M-15 -42 L-19 -7 L-5 -7 L0 -30 L6 -7 L20 -7 L14 -42 Z" fill="${kid ? '#2f4f8f' : '#2b2b33'}" ${o}/>
+      <path d="M-23 0 Q-24 -10 -12 -10 L-1 -6 Q1 0 -4 0 Z M4 0 Q2 -10 13 -10 L26 -6 Q29 0 23 0 Z" fill="${kid ? '#c1272d' : '#f4f1ea'}" ${o}/>`;
+    const body = kid ? `
+      <path d="M-17 -40 Q-22 -92 0 -96 Q22 -92 18 -40 Z" fill="${shirt}" ${o}/>
+      <path d="M-18 -52 H19" stroke="#fbeccb" stroke-width="6"/>
+      <path d="M-10 -92 Q2 -80 15 -91 L17 -82 L9 -84 L10 -68 L1 -70 L0 -83 L-11 -84 Z" fill="#c1272d" ${o}/>` : `
+      <path d="M-15 -40 Q-22 -92 0 -96 Q23 -93 16 -40 Z" fill="${shirt}" ${o}/>
+      <path d="M-4 -95 L3 -42 L13 -42 L12 -93 Z" fill="#fff" ${o}/>
+      <path d="M-6 -95 L1 -80 L4 -94 M14 -93 L11 -79 L8 -94" fill="${shirt}" ${o}/>`;
+    const face = `
+      <circle cx="2" cy="-116" r="23" fill="${skin}" ${o}/>
+      <circle cx="-13" cy="-114" r="5.5" fill="${skin}" ${o}/>
+      <ellipse cx="7" cy="-119" rx="4" ry="5.5" fill="#fff" stroke="${k}" stroke-width="1.5"/>
+      <ellipse cx="19" cy="-119" rx="3.5" ry="5" fill="#fff" stroke="${k}" stroke-width="1.5"/>
+      <circle cx="9" cy="-118" r="2.6" fill="${k}"/><circle cx="20" cy="-118" r="2.4" fill="${k}"/>
+      <circle cx="3" cy="-108" r="4" fill="#e0705a" opacity=".65"/>
+      <path d="M24 -115 Q29 -110 23 -109" fill="${skin}" ${o}/>` + (kid ? `
+      <path d="M2 -127 Q7 -131 12 -127 M16 -127 Q20 -130 23 -126" fill="none" ${o}/>
+      <path d="M9 -104 Q15 -97 21 -104 Z" fill="#fff" ${o}/>
+      <path d="M-21 -124 Q-4 -140 24 -129 Q14 -153 -6 -155 Q-22 -154 -28 -134 Z" fill="#c1272d" ${o}/>
+      <path d="M-22 -126 Q0 -142 24 -131" fill="none" stroke="${k}" stroke-width="11" stroke-linecap="round"/>
+      <path d="M-22 -126 Q0 -142 24 -131" fill="none" stroke="#fbeccb" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="-28" cy="-132" r="6.5" fill="#fbeccb" ${o}/>` : `
+      <path d="M2 -127 Q7 -130 12 -128 M16 -128 Q20 -130 23 -127" fill="none" stroke="${k}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M8 -104 Q15 -98 22 -105 Q15 -103 8 -104 Z" fill="#fff" ${o}/>
+      <path d="M-19 -103 Q-30 -128 -13 -140 Q-6 -154 14 -151 Q28 -155 33 -143 Q28 -143 26 -139 Q30 -132 24 -128 Q14 -138 -2 -134 Q-9 -128 -9 -119 Q-17 -120 -17 -108 Z" fill="#1d1410" ${o}/>
+      <path d="M-4 -143 Q9 -150 24 -146" fill="none" stroke="#6b4a32" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-18 -137 Q2 -148 28 -141 Q18 -165 -3 -167 Q-21 -165 -28 -144 Z" fill="#c1272d" ${o}/>
+      <path d="M-19 -138 Q2 -151 29 -142" fill="none" stroke="${k}" stroke-width="11" stroke-linecap="round"/>
+      <path d="M-19 -138 Q2 -151 29 -142" fill="none" stroke="#fbeccb" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="-28" cy="-142" r="6.5" fill="#fbeccb" ${o}/>`);
+    g.innerHTML = legs + body + face;
     return g;
   }
   const you = makeFigure('#3f8fd2', 'cap');
@@ -290,9 +385,10 @@
   hang.innerHTML = envMarkup('?');
   const cloth = el('rect', { width: 10, height: 15, rx: 2, fill: '#c1272d', stroke: '#2a1608', 'stroke-width': 2 }, scene);
 
-  const armInk = [0, 1].map(() => el('line', { stroke: '#2a1608', 'stroke-width': 12, 'stroke-linecap': 'round' }, scene));
-  const armSkin = [0, 1].map(() => el('line', { stroke: '#c68642', 'stroke-width': 7, 'stroke-linecap': 'round' }, scene));
-  const hands = [0, 1].map(() => el('circle', { r: 6.5, fill: '#c68642', stroke: '#2a1608', 'stroke-width': 2.2 }, scene));
+  const armInk = [0, 1].map(() => el('line', { stroke: '#2a1608', 'stroke-width': 15, 'stroke-linecap': 'round' }, scene));
+  const armSkin = [0, 1].map(() => el('line', { stroke: '#c68642', 'stroke-width': 10, 'stroke-linecap': 'round' }, scene));
+  const sleeves = ['#3f8fd2', '#e8742a'].map(c => el('line', { stroke: c, 'stroke-width': 14, 'stroke-linecap': 'round' }, scene));
+  const hands = [0, 1].map(() => el('circle', { r: 8.5, fill: '#c68642', stroke: '#2a1608', 'stroke-width': 2.2 }, scene));
 
   el('text', { x: 40, y: 466, fill: '#fbeccb', 'font-size': 18, 'font-weight': 700 }, scene).textContent = 'Rope strain';
   el('rect', { x: 40, y: 476, width: 280, height: 24, rx: 5, fill: '#0d2a1d', stroke: '#2a1608', 'stroke-width': 2.5 }, scene);
@@ -370,6 +466,8 @@
         l.setAttribute('x1', sh[i].x); l.setAttribute('y1', sh[i].y);
         l.setAttribute('x2', hd[i].x); l.setAttribute('y2', hd[i].y);
       });
+      sleeves[i].setAttribute('x1', sh[i].x); sleeves[i].setAttribute('y1', sh[i].y);
+      sleeves[i].setAttribute('x2', lerp(sh[i].x, hd[i].x, 0.4)); sleeves[i].setAttribute('y2', lerp(sh[i].y, hd[i].y, 0.4));
       hands[i].setAttribute('cx', hd[i].x); hands[i].setAttribute('cy', hd[i].y);
     });
     gauge.setAttribute('width', Math.max(0, 276 * Math.min(t, 100) / 100));
@@ -381,7 +479,7 @@
     if (!over) {
       kick *= 0.85;
       if (started) {
-        const left = Math.max(0, TIME_LIMIT - (now - startT) / 1000);
+        const left = Math.max(0, Math.min(TIME_LIMIT, TIME_LIMIT - (now - startT) / 1000));
         timerTxt.textContent = Math.ceil(left);
         timerTxt.setAttribute('fill', left <= 2 ? '#c1272d' : '#2a1608');
         plaque.classList.toggle('late', left <= 2);
@@ -428,7 +526,7 @@
              you:  ["Malapit na, Tito!", "Konti na lang!", "Ayan na, ayan na!", "Bitaw ka na po, Tito!"] },
     hurry: { tito: ["Ubos na oras mo. Hehe.", "Ayan, wala kang pamasko!", "Sabi ko sa 'yo, hindi mo kaya 'to."],
              you:  ["Teka, teka, kaunti pa!", "Pamasko ko 'yan, Tito!", "Wag muna po, please!"] },
-    heave: { tito: ["Hnnngg! Akin 'to!", "Heto na, hila ng matanda!", "Hindi ka mananalo sa 'kin!"],
+    heave: { tito: ["Hnnngg! Akin 'to!", "Heto na, hila ng pogi!", "Hindi ka mananalo sa 'kin!"],
              you:  ["Ahh! Ang lakas niya!", "Waaah, ang bigat!"] },
     snapT: ["Ay, naputol! Pambihira naman!", "Naku, 'yung pamasko ko!", "Ay, putol! Sayang 'yung lubid."],
     snapY: ["Yehey! Pamasko ko na 'to!", "Salamat po, Tito!", "Sabi ko sa 'yo, e!"],
@@ -517,7 +615,7 @@
 
   function pull() {
     if (over) return;
-    if (!started) { started = true; msg.setAttribute('aria-live', 'off'); startT = performance.now(); nextSurge = startT + 800; tNext = startT + 2400; yNext = startT + 3800; hNext = startT + 3200; wasHeave = false; sfx.jingle(); }
+    if (!started) { started = true; document.body.classList.add('playing'); msg.setAttribute('aria-live', 'off'); startT = performance.now(); nextSurge = startT + 800; tNext = startT + 2400; yNext = startT + 3800; hNext = startT + 3200; wasHeave = false; sfx.jingle(); }
     tension += TAP_GAIN; kick = still ? 0.03 : 0.12;
     taps++; tapsTxt.textContent = 'Taps: ' + taps; puff(LX - 6, -1);
     if (navigator.vibrate) navigator.vibrate(12);
@@ -541,7 +639,7 @@
     hero.style.transform = `translate(${marker.x - 20}px, 372px) scale(0.8)`;
 
     setTimeout(() => {
-      scene.classList.add('dim');
+      scene.classList.add('dim'); svg.classList.add('dim');
       hero.style.transition = 'transform .7s cubic-bezier(.3,1.25,.5,1)';
       hero.style.transform = 'translate(120px, 216px) scale(2.4)';
     }, 1300);
@@ -566,7 +664,7 @@
       hero.innerHTML = envMarkup(50);
       hero.style.transform = `translate(${marker.x - 20}px, ${marker.y + 24}px) scale(0.8)`;
       void hero.getBoundingClientRect();
-      scene.classList.add('dim');
+      scene.classList.add('dim'); svg.classList.add('dim');
       hero.style.transition = 'transform .7s cubic-bezier(.3,1.25,.5,1)';
       hero.style.transform = 'translate(120px, 216px) scale(2.4)';
     }, 1300);
@@ -579,11 +677,12 @@
   }
 
   function reset() {
+    document.body.classList.remove('playing');
     if (hero) hero.remove();
     hero = null; titoPower = 1 + rand(-MOOD, MOOD); svg.style.transform = ''; snapped = false; over = false; hangGone = false; started = false; tension = START; kick = 0; msgKey = '';
     timerTxt.textContent = TIME_LIMIT; timerTxt.setAttribute('fill', '#2a1608'); plaque.classList.remove('late');
     taps = 0; lastSec = TIME_LIMIT; tapsTxt.textContent = 'Taps: 0';
-    scene.classList.remove('dim'); cheer.classList.remove('show'); parts = [];
+    scene.classList.remove('dim'); svg.classList.remove('dim'); cheer.classList.remove('show'); parts = [];
     againBtn.style.display = 'none'; pullBtn.style.display = 'block';
     msg.textContent = ''; idle();
   }
@@ -594,8 +693,13 @@
   });
   svg.addEventListener('pointerdown', e => { e.preventDefault(); pull(); });
   againBtn.addEventListener('click', reset);
+  pullBtn.addEventListener('pointerdown', () => pullBtn.classList.add('down'));
+  ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => pullBtn.classList.remove('down')));
   document.addEventListener('contextmenu', e => e.preventDefault());
   idle();
+  document.getElementById('start').addEventListener('click', () => {
+    document.getElementById('intro').remove(); sfx.jingle(); idle();
+  });
 
   requestAnimationFrame(frame);
 </script>
