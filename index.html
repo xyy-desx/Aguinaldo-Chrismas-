@@ -149,7 +149,7 @@
   <div class="card">
     <div class="big" aria-hidden="true">🎁</div>
     <h2 id="introTitle">Hilahin mo ang Pamasko mo!</h2>
-    <p>Tap fast and snap the rope before Tito Desx wins. You only get 5 seconds!</p>
+    <p>Tap fast and snap the rope before Kuya Alex wins. You only get 5 seconds!</p>
     <button id="start" class="btn" type="button">Start game</button>
   </div>
 </div>
@@ -157,9 +157,9 @@
 <div id="cheer" aria-hidden="true">Congrats!</div>
 <div class="wrap">
   <h1><span aria-hidden="true">🎄 </span>Hilahin mo ang Pamasko mo!</h1>
-  <p class="sub">Namamasko po! Tito Desx is holding on to your aguinaldo. Pull the rope until it snaps. Your 5 seconds start on your first tap, and he pulls back hard.</p>
+  <p class="sub">Namamasko po! Kuya Alex is holding on to your aguinaldo. Pull the rope until it snaps. Your 5 seconds start on your first tap, and he pulls back hard.</p>
 
-  <svg id="stage" preserveAspectRatio="xMidYMax meet" viewBox="0 0 360 545" role="img" aria-label="Tug of war between you and Tito Desx, with an envelope tied to the middle of the rope">
+  <svg id="stage" preserveAspectRatio="xMidYMax meet" viewBox="0 0 360 545" role="img" aria-label="Tug of war between you and Kuya Alex, with an envelope tied to the middle of the rope">
     <defs>
       <symbol id="star" viewBox="0 0 24 24"><polygon fill="#f2c14e" stroke="#2a1608" stroke-width="1.6" stroke-linejoin="round" points="12,1.5 15,9 22.5,9 16.5,14 18.8,22 12,17.3 5.2,22 7.5,14 1.5,9 9,9"/></symbol>
     </defs>
@@ -371,7 +371,7 @@
   const tito = makeFigure('#e8742a', 'salakot');
 
   el('text', { x: LX + 6, y: 262, 'text-anchor': 'middle', fill: '#fbeccb', 'font-size': 19, 'font-weight': 700 }, scene).textContent = 'You';
-  el('text', { x: RX - 14, y: 262, 'text-anchor': 'middle', fill: '#fbeccb', 'font-size': 19, 'font-weight': 700 }, scene).textContent = 'Tito Desx';
+  el('text', { x: RX - 14, y: 262, 'text-anchor': 'middle', fill: '#fbeccb', 'font-size': 19, 'font-weight': 700 }, scene).textContent = 'Kuya Alex';
 
   const ropeInk = el('path', { fill: 'none', stroke: '#2a1608', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, scene);
   const ropeTan = el('path', { fill: 'none', stroke: '#d8b36a', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, scene);
@@ -516,22 +516,22 @@
     idleT: ["O, gusto mo ng pamasko? Hilahin mo nang malakas!",
             "Hilahin mo nang malakas. Pindot nang pindot, hehe.",
             "Pamasko? Sige, hilahin mo muna nang malakas 'to!"],
-    idleY: ["Namamasko po, Tito!", "Tito, Merry Christmas po! Pamasko ko po?", "Tito naman, pasko na po, oh!"],
+    idleY: ["Namamasko po, Kuya!", "Kuya, Merry Christmas po! Pamasko ko po?", "Kuya naman, pasko na po, oh!"],
     low:   { tito: ["Ay, ang hina naman niyan!", "Hindi mo makukuha 'to.", "Hila ba 'yan? Parang kiliti lang, e.",
                     "Kumain ka muna ng noche buena, mahina ka pa!", "Wala pa 'yan sa lakas ko, hehe.", "Sige lang, magdasal ka na lang.", "Matagal pa 'to."],
-             you:  ["Ang hirap naman nito!", "Tito naman, ang lakas mo!", "Ay, ang bigat!", "Hirap, pero kaya ko 'to.", "Tito, wala pa nga akong almusal!"] },
+             you:  ["Ang hirap naman nito!", "Kuya naman, ang lakas mo!", "Ay, ang bigat!", "Hirap, pero kaya ko 'to.", "Kuya, wala pa nga akong almusal!"] },
     mid:   { tito: ["Aba, may lakas ka pala!", "Teka, bakit ang lakas mo ngayon?", "Hindi pa rin, hindi pa rin!", "Hay, ang kulit mo talaga.", "Wala pa ring pamasko!", "Hmm, sino nagpakain sa 'yo nito?"],
-             you:  ["Sige lang, kaya 'to!", "Tito, ibigay mo na po!", "Hila pa, hila pa!", "Hindi ako titigil, Tito!", "Isang pamasko lang naman po, e!"] },
+             you:  ["Sige lang, kaya 'to!", "Kuya, ibigay mo na po!", "Hila pa, hila pa!", "Hindi ako titigil, Kuya!", "Isang pamasko lang naman po, e!"] },
     high:  { tito: ["Ay teka, teka! Ang hirap naman nito!", "Naku, mapupunit na 'yung lubid!", "Huwag muna, huwag muna!", "Ay, ayan na ba 'yon?", "Sandali lang, nangangalay na 'ko!"],
-             you:  ["Malapit na, Tito!", "Konti na lang!", "Ayan na, ayan na!", "Bitaw ka na po, Tito!"] },
+             you:  ["Malapit na, Kuya!", "Konti na lang!", "Ayan na, ayan na!", "Bitaw ka na po, Kuya!"] },
     hurry: { tito: ["Ubos na oras mo. Hehe.", "Ayan, wala kang pamasko!", "Sabi ko sa 'yo, hindi mo kaya 'to."],
-             you:  ["Teka, teka, kaunti pa!", "Pamasko ko 'yan, Tito!", "Wag muna po, please!"] },
+             you:  ["Teka, teka, kaunti pa!", "Pamasko ko 'yan, Kuya!", "Wag muna po, please!"] },
     heave: { tito: ["Hnnngg! Akin 'to!", "Heto na, hila ng pogi!", "Hindi ka mananalo sa 'kin!"],
              you:  ["Ahh! Ang lakas niya!", "Waaah, ang bigat!"] },
     snapT: ["Ay, naputol! Pambihira naman!", "Naku, 'yung pamasko ko!", "Ay, putol! Sayang 'yung lubid."],
-    snapY: ["Yehey! Pamasko ko na 'to!", "Salamat po, Tito!", "Sabi ko sa 'yo, e!"],
+    snapY: ["Yehey! Pamasko ko na 'to!", "Salamat po, Kuya!", "Sabi ko sa 'yo, e!"],
     upT:   ["Hehe, sa 'kin na lang 'to!", "Sayang. Balik ka na lang Next YEAR.", "Ayan, ubos na oras mo!"],
-    upY:   ["Tito naman, sige na po...", "Ang daya mo naman, Tito!", "Hmp, bawi ako sa susunod!"]
+    upY:   ["Kuya naman, sige na po...", "Ang daya mo naman, Kuya!", "Hmp, bawi ako sa susunod!"]
   };
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const bubHost = { you: el('g', {}, scene), tito: el('g', {}, scene) };
@@ -654,7 +654,7 @@
   function timeUp() {
     if (over) return;
     over = true; svg.style.transform = '';
-    prize = { value: 50, msg: 'Time\u2019s up! Tito Desx held on tight.' };
+    prize = { value: 50, msg: 'Time\u2019s up! Kuya Alex held on tight.' };
     msgKey = 'up'; msg.textContent = 'Time\u2019s up!';
     timerTxt.textContent = '0'; plaque.classList.remove('late'); sfx.buzz(); say('tito', pick(L.upT)); say('you', pick(L.upY));
     pullBtn.style.display = 'none';
